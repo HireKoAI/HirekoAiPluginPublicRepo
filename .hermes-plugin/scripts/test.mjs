@@ -1,8 +1,15 @@
 import assert from 'node:assert/strict';
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import readline from 'node:readline';
+import { fileURLToPath } from 'node:url';
 
-const proc = spawn('node', ['.hermes-plugin/index.mjs'], {
+const callbacks = spawnSync(process.execPath, [
+  '--test', fileURLToPath(new URL('./browser-login.test.mjs', import.meta.url))
+], { stdio: 'inherit' });
+if (callbacks.error) throw callbacks.error;
+if (callbacks.status !== 0) process.exit(callbacks.status ?? 1);
+
+const proc = spawn(process.execPath, ['.hermes-plugin/index.mjs'], {
   stdio: ['pipe', 'pipe', 'inherit']
 });
 
