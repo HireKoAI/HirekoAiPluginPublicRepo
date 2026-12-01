@@ -1,0 +1,27 @@
+{
+  "name": "hireko-open-plugin",
+  "version": "0.1.0",
+  "description": "Hireko recruiting for Cursor (beta): create AI screening interview links, search jobs, and review candidate match scores, with secure Hireko sign-in.",
+  "author": {
+    "name": "Rahul",
+    "email": "rahul@hireko.ai",
+    "url": "https://hireko.ai"
+  },
+  "homepage": "https://hireko.ai",
+  "repository": "https://github.com/HireKoAI/HirekoAiPluginPublicRepo",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "hireko",
+    "recruiter",
+    "interview",
+    "screening",
+    "candidates",
+    "job-search",
+    "cursor"
+  ],
+  "logo": "assets/logo.png",
+  "mcpServers": "mcp.json",
+  "skills": "./skills/",
+  "commands": "./commands/"
+}
