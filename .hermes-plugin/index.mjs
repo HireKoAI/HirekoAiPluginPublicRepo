@@ -22,7 +22,6 @@ import os from 'node:os';
 import crypto from 'node:crypto';
 import readline from 'node:readline';
 import { execFile } from 'node:child_process';
-import { fileURLToPath } from 'node:url';
 
 const LOG_PREFIX = '[hireko-mcp]';
 function logErr(...args) {
@@ -278,17 +277,14 @@ function openBrowserUrl(url) {
   }
 }
 
-export async function startBrowserLogin(tenant, stage = 'beta', {
-  openBrowser = openBrowserUrl,
-  listenPort = 8722,
-  timeoutMs = 120000
-} = {}) {
+async function startBrowserLogin(tenant, stage = 'beta') {
   const t = validateTenant(tenant);
   const s = stage === 'prod' ? 'prod' : 'beta';
   const allowedOrigin = s === 'prod' ? `https://recruiter-${t}.hireko.ai` : `https://recruiter-${t}.beta.hireko.ai`;
 
   return new Promise((resolve, reject) => {
-    const port = listenPort;
+    // Find free port between 8700 and 8790
+    const port = 8722;
     const nonce = crypto.randomBytes(8).toString('hex');
     const state = `hkdev.${port}.${nonce}`;
 
@@ -296,24 +292,9 @@ export async function startBrowserLogin(tenant, stage = 'beta', {
     const loginUrl = `https://${host}/devicelogin?state=${encodeURIComponent(state)}`;
 
     let timeoutId = null;
-    let lastCallbackError = '';
 
     const server = http.createServer((req, res) => {
       const parsedUrl = new URL(req.url, `http://127.0.0.1:${port}`);
-
-      res.setHeader('Cache-Control', 'no-store');
-      res.setHeader('Referrer-Policy', 'no-referrer');
-      if (parsedUrl.pathname === '/oauth/ping' || parsedUrl.pathname === '/oauth/callback') {
-        res.setHeader('Access-Control-Allow-Origin', allowedOrigin);
-        res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
-        res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
-        res.setHeader('Access-Control-Allow-Private-Network', 'true');
-        if (req.method === 'OPTIONS') {
-          res.writeHead(204);
-          res.end();
-          return;
-        }
-      }
 
       // Handle ping
       if (parsedUrl.pathname === '/oauth/ping') {
@@ -325,16 +306,24 @@ export async function startBrowserLogin(tenant, stage = 'beta', {
         return;
       }
 
-      // The dashboard first POSTs form data, then falls back to GET navigation
-      // if browser restrictions prevent fetch. Both paths must check the nonce.
+      // Handle callback (POST only)
       if (parsedUrl.pathname === '/oauth/callback') {
-        if (req.method !== 'POST' && req.method !== 'GET') {
+        if (req.method === 'OPTIONS') {
+          res.writeHead(204, {
+            'Access-Control-Allow-Origin': allowedOrigin,
+            'Access-Control-Allow-Methods': 'POST, OPTIONS',
+            'Access-Control-Allow-Headers': 'Content-Type'
+          });
+          res.end();
+          return;
+        }
+
+        if (req.method !== 'POST') {
           res.writeHead(405, {
             'Content-Type': 'text/plain',
-            'Allow': 'GET, POST, OPTIONS',
             'Access-Control-Allow-Origin': allowedOrigin
           });
-          res.end('Method Not Allowed: Use GET or POST for the login callback.');
+          res.end('Method Not Allowed: Only POST is accepted.');
           return;
         }
 
@@ -343,36 +332,22 @@ export async function startBrowserLogin(tenant, stage = 'beta', {
         req.on('end', () => {
           let payload = {};
           try {
-            const contentType = String(req.headers['content-type'] || '').split(';')[0].trim().toLowerCase();
-            if (req.method === 'GET') {
-              payload = Object.fromEntries(parsedUrl.searchParams);
-            } else if (contentType === 'application/x-www-form-urlencoded') {
-              payload = Object.fromEntries(new URLSearchParams(body));
-            } else {
-              payload = JSON.parse(body || '{}');
+            if (body) {
+              payload = JSON.parse(body);
             }
-            if (!payload || typeof payload !== 'object' || Array.isArray(payload)) {
-              throw new Error('Invalid payload');
-            }
-          } catch {
-            // JSON parse errors can contain token fragments; never log the body.
-            lastCallbackError = 'Invalid callback body; expected form data or a JSON object.';
-            logErr(lastCallbackError);
-            res.writeHead(400, { 'Content-Type': 'text/plain' });
-            res.end(lastCallbackError);
-            return;
+          } catch (e) {
+            logErr('Failed parsing callback body:', e.message);
           }
 
           // Verify state matches exactly before accepting token
           if (!payload.state || payload.state !== state) {
-            lastCallbackError = 'OAuth state mismatch. Start a fresh login from Hermes and use its new browser tab.';
             res.writeHead(400, {
               'Content-Type': 'text/html',
               'Access-Control-Allow-Origin': allowedOrigin
             });
             res.end(`<!DOCTYPE html><html><body style="font-family:sans-serif;text-align:center;padding:50px;">
               <h2>Login Failed</h2>
-              <p>OAuth state parameter mismatch. Start a fresh login from Hermes and use its new browser tab.</p>
+              <p>OAuth state parameter mismatch.</p>
             </body></html>`);
             return;
           }
@@ -382,7 +357,7 @@ export async function startBrowserLogin(tenant, stage = 'beta', {
           const refreshToken = payload.refreshToken || payload.refresh_token;
           const expiresIn = Number(payload.expiresIn || payload.expires_in) || 3600;
 
-          if (typeof accessToken === 'string' && accessToken.trim()) {
+          if (accessToken) {
             const expiresAt = Date.now() + (expiresIn - 60) * 1000;
             session.tenant = t;
             session.stage = s;
@@ -397,10 +372,7 @@ export async function startBrowserLogin(tenant, stage = 'beta', {
               'Content-Type': 'text/html',
               'Access-Control-Allow-Origin': allowedOrigin
             });
-            res.end(`<!DOCTYPE html><html><head>
-              <meta name="referrer" content="no-referrer">
-              <script>history.replaceState(null, '', '/oauth/callback');</script>
-            </head><body style="font-family:sans-serif;text-align:center;padding:50px;">
+            res.end(`<!DOCTYPE html><html><body style="font-family:sans-serif;text-align:center;padding:50px;">
               <h2>Login Successful!</h2>
               <p>You have signed into Hireko for tenant <b>${t}</b>.</p>
               <p>You can close this tab and return to Hermes Desktop.</p>
@@ -417,7 +389,6 @@ export async function startBrowserLogin(tenant, stage = 'beta', {
               message: `Successfully authenticated for tenant '${t}' via browser login.`
             });
           } else {
-            lastCallbackError = 'Callback missing access token. Complete sign-in in the recruiter browser tab.';
             res.writeHead(400, {
               'Content-Type': 'text/html',
               'Access-Control-Allow-Origin': allowedOrigin
@@ -434,22 +405,15 @@ export async function startBrowserLogin(tenant, stage = 'beta', {
 
     server.listen(port, '127.0.0.1', () => {
       logErr(`Started local callback listener on http://127.0.0.1:${port}`);
-      openBrowser(loginUrl);
+      openBrowserUrl(loginUrl);
 
       timeoutId = setTimeout(() => {
         server.close();
-        reject(new Error(
-          `Browser login timed out after ${timeoutMs / 1000}s. No valid callback was received. ` +
-          'Keep Hermes and the browser on the same computer, or tunnel the callback port to the MCP host. ' +
-          'Allow the recruiter site to access apps on this device in browser permissions, then start a fresh login. ' +
-          (lastCallbackError ? `Last callback error: ${lastCallbackError} ` : '') +
-          `URL: ${loginUrl}`
-        ));
-      }, timeoutMs);
+        reject(new Error(`Browser login timed out after 120s. URL: ${loginUrl}`));
+      }, 120000);
     });
 
     server.on('error', err => {
-      clearTimeout(timeoutId);
       reject(new Error(`Failed to start loopback server on port ${port}: ${err.message}`));
     });
   });
@@ -542,7 +506,7 @@ const TOOLS = [
   },
   {
     name: 'create_interview_link',
-    description: 'Before creating a job or interview, ask for missing duration, start/end date and time with timezone, location, company and recruiter email, one question at a time. Generate a substantive job description from the title and pass it in description. Never invent missing details. Create candidate interview link via Hireko. Starts an asynchronous AI Step Function and polls up to 150 seconds for question generation to complete and return the final candidate interview URL.',
+    description: 'Create candidate interview link via Hireko. Starts an asynchronous AI Step Function and polls up to 150 seconds for question generation to complete and return the final candidate interview URL.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -553,7 +517,7 @@ const TOOLS = [
         interview_length: { type: 'string', description: 'Duration in minutes (e.g. "15", "30", "45")' },
         start_date: { type: ['integer', 'string'], description: 'Start date in epoch milliseconds or ISO date string' },
         end_date: { type: ['integer', 'string'], description: 'End date in epoch milliseconds or ISO date string' },
-        recruiter_email: { type: 'string', description: 'Mandatory: before every new job, ask "Which recruiter email address should I use for this job?" and wait for the user to answer. If already supplied for this job, ask for confirmation. Never silently use an email from authentication, profile or previous jobs. Pass only the user-supplied or confirmed email.' },
+        recruiter_email: { type: 'string', description: 'Recruiter email address' },
         company_culture: { type: 'string', description: 'Company culture notes or candidate guidance' },
         employment_type: { type: 'string', default: 'Full Time' },
         language: { type: 'string', default: 'en' },
@@ -562,7 +526,7 @@ const TOOLS = [
         tenant: { type: 'string', description: 'Tenant slug (defaults to active tenant)' },
         wait_timeout_seconds: { type: 'integer', description: 'Maximum seconds to poll for question generation (default: 150)', default: 150 }
       },
-      required: ['title', 'description', 'company_name', 'location', 'interview_length', 'start_date', 'end_date', 'recruiter_email']
+      required: ['title']
     }
   },
   {
@@ -664,29 +628,6 @@ async function pollInterviewLink(externalJobGroupId, tenant, stage, timeoutSec =
 
 // ── Tool Handlers ─────────────────────────────────────────────────────────────
 
-export function validateInterviewDetails(args) {
-  const required = ['title', 'description', 'company_name', 'location', 'interview_length', 'start_date', 'end_date', 'recruiter_email'];
-  const missing = required.filter(key => args[key] === undefined || args[key] === null || String(args[key]).trim() === '');
-  if (missing.length) throw new Error('Missing interview details: ' + missing.join(', ') + '. Ask the user for missing details one at a time; generate description from the job title.');
-  const result = { ...args };
-  for (const key of ['title', 'description', 'company_name', 'location', 'recruiter_email']) {
-    if (typeof args[key] !== 'string') throw new Error(key + ' must be text.');
-    result[key] = args[key].trim();
-  }
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(result.recruiter_email)) throw new Error('Ask for a valid recruiter email.');
-  if (!/^\d+$/.test(String(args.interview_length)) || Number(args.interview_length) <= 0) throw new Error('Interview duration must be a positive whole number of minutes.');
-  result.interview_length = String(args.interview_length);
-  for (const key of ['start_date', 'end_date']) {
-    const value = args[key];
-    if (typeof value === 'string' && !/T.*(?:Z|[+-]\d{2}:\d{2})$/i.test(value)) throw new Error(key + ' must include time and timezone, or be epoch milliseconds.');
-    const timestamp = typeof value === 'number' ? value : typeof value === 'string' ? Date.parse(value) : NaN;
-    if (!Number.isSafeInteger(timestamp) || timestamp <= 0 || !Number.isFinite(new Date(timestamp).getTime())) throw new Error('Invalid ' + key + '. Ask for a valid date and time.');
-    result[key] = timestamp;
-  }
-  if (result.end_date <= result.start_date) throw new Error('End date must be after start date.');
-  return result;
-}
-
 async function handleToolCall(name, args) {
   const tenant = validateTenant(args.tenant || session.tenant || 'test');
   const stage = (args.stage || session.stage || 'beta') === 'prod' ? 'prod' : 'beta';
@@ -737,11 +678,36 @@ async function handleToolCall(name, args) {
     }
 
     case 'create_interview_link': {
-      const validated = validateInterviewDetails(args);
       await ensureValidToken(tenant, stage);
-      const recruiterEmail = validated.recruiter_email;
-      const startMs = validated.start_date;
-      const endMs = validated.end_date;
+
+      let recruiterEmail = args.recruiter_email || session.username || '';
+      if ((!recruiterEmail || !recruiterEmail.includes('@')) && session.idToken) {
+        try {
+          const parts = session.idToken.split('.');
+          const claims = JSON.parse(Buffer.from(parts[1], 'base64').toString('utf8'));
+          if (claims.email) recruiterEmail = claims.email;
+        } catch {}
+      }
+      if (!recruiterEmail || !recruiterEmail.includes('@')) {
+        recruiterEmail = 'recruiter@hireko.ai';
+      }
+
+      let startMs = args.start_date;
+      if (typeof startMs === 'string') {
+        const parsed = Date.parse(startMs);
+        if (!isNaN(parsed)) startMs = parsed;
+      }
+      if (!startMs || isNaN(Number(startMs))) {
+        startMs = Date.now();
+      }
+      let endMs = args.end_date;
+      if (typeof endMs === 'string') {
+        const parsed = Date.parse(endMs);
+        if (!isNaN(parsed)) endMs = parsed;
+      }
+      if (!endMs || isNaN(Number(endMs))) {
+        endMs = Number(startMs) + 7 * 24 * 60 * 60 * 1000;
+      }
 
       // Generate clean slug for external_job_group_id
       const slug = (args.title || 'interview')
@@ -750,11 +716,11 @@ async function handleToolCall(name, args) {
         .replace(/^-+|-+$/g, '');
       const externalJobGroupId = args.external_job_group_id || `${slug}-${tenant}-${Date.now()}`;
 
-      const title = validated.title;
-      const companyName = validated.company_name;
-      const location = validated.location;
-      const interviewLength = validated.interview_length;
-      const description = validated.description;
+      const title = args.title || 'Candidate Screening Interview';
+      const companyName = args.company_name || 'Hireko Partner';
+      const location = args.location || 'Remote';
+      const interviewLength = String(args.interview_length || '30');
+      const description = args.description || `${title} technical screening and candidate interview assessment`;
 
       const facadeArgs = {
         title,
@@ -921,25 +887,23 @@ function handleRpcRequest(req) {
   }
 }
 
-// Importing the browser login for tests must not start the MCP transport.
-if (process.argv[1] && fs.realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const rl = readline.createInterface({
-    input: process.stdin,
-    output: process.stdout,
-    terminal: false
-  });
+// Start stdio interface
+const rl = readline.createInterface({
+  input: process.stdin,
+  output: process.stdout,
+  terminal: false
+});
 
-  rl.on('line', line => {
-    const trimmed = line.trim();
-    if (!trimmed) return;
-    try {
-      const parsed = JSON.parse(trimmed);
-      handleRpcRequest(parsed);
-    } catch (err) {
-      logErr('Failed parsing JSON-RPC line:', err.message);
-    }
-  });
+rl.on('line', line => {
+  const trimmed = line.trim();
+  if (!trimmed) return;
+  try {
+    const parsed = JSON.parse(trimmed);
+    handleRpcRequest(parsed);
+  } catch (err) {
+    logErr('Failed parsing JSON-RPC line:', err.message);
+  }
+});
 
-  logErr('Hireko MCP server started over stdio');
-}
+logErr('Hireko MCP server started over stdio');
 

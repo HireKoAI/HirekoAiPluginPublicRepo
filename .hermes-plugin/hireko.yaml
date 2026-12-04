@@ -2,13 +2,12 @@ name: hireko
 title: Hireko
 repo: https://github.com/HireKoAI/HirekoAiPluginPublicRepo
 subdir: .hermes-plugin
-sha: 23e32721d3e08d7663ab52785eb081f238346e5c
+sha: c17e63984743fb0ecf1d9653881709187b67917f
 version: "0.1.0"
 image: https://raw.githubusercontent.com/HireKoAI/HirekoAiPluginPublicRepo/hermes/.hermes-plugin/assets/hireko-image.png
 description: >-
-  Bring Hireko recruiting into Hermes. Create candidate screening interviews,
-  share interview links, check interview creation status, and review candidate match scores
-  through conversation. Connect your Hireko account to get started.
+  Hireko Recruiter MCP gateway: Cognito authentication, candidate screening interview link creation,
+  and candidate search scoring. Hosted connector: tool arguments are sent to Hireko; an authenticated account is required.
 maintainer: HireKoAI
 tier: community
 category: tools
