@@ -2,12 +2,12 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "hireko",
   "version": "0.1.0",
-  "description": "Hireko Recruiter MCP gateway: Cognito authentication, interview link creation, and candidate search scoring.",
+  "description": "Bring Hireko recruiting into Hermes. Create candidate screening interviews, share interview links, check interview creation status, and review candidate match scores through conversation. Connect your Hireko account to get started.",
   "repository": "https://github.com/HireKoAI/HirekoAiPluginPublicRepo",
   "homepage": "https://hireko.ai",
   "license": "MIT",
   "author": {
-    "name": "Hireko",
+    "name": "Mohan Ajay",
     "email": "developer_hireko@hireko.ai",
     "url": "https://hireko.ai"
   },
@@ -27,7 +27,7 @@
   "extensions": {
     "com.nousresearch.hermes": {
       "interface": {
-        "shortDescription": "Hireko Recruiter MCP gateway: Cognito auth, interview creation, and candidate scoring",
+        "shortDescription": "Create screening interviews, share interview links, and review candidate match scores.",
         "displayName": "hireko"
       },
       "servers": {
