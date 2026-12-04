@@ -1,9 +1,0 @@
-{
-  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
-  "mcpServers": {
-    "HirekoOpenPlugin": {
-      "type": "http",
-      "url": "https://yuuh7sss4uubzbu5osok4vx7t40gnpbu.lambda-url.us-west-1.on.aws/mcp"
-    }
-  }
-}

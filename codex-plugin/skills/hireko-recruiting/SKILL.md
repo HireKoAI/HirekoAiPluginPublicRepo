@@ -9,19 +9,19 @@ Hireko tools come from the plugin's remote MCP server (`HirekoOpenPlugin`). Use 
 
 ## Sign-in
 
-Sign-in is handled by Claude, not by tools. There is no login, logout, or status tool.
+Sign-in is handled by ChatGPT / Codex, not by tools. There is no login, logout, or status tool.
 
 - If the Hireko tools are missing or a call fails with an authentication error, tell the user to connect Hireko:
-  - Claude Code: run `/mcp`, select **HirekoOpenPlugin**, choose **Authenticate**.
-  - Claude apps: open the connector settings and select **Connect** for Hireko.
+  - ChatGPT or the Codex app: open **Plugins**, select **Hireko** and choose **Connect**.
+  - Codex CLI: run `codex mcp login HirekoOpenPlugin`.
 - A browser page asks for the **company name** (the `<company>` in `recruiter-<company>.hireko.ai`), then the normal Hireko recruiter login.
-- To sign out or switch company, the user disconnects (or clears authentication) and connects again.
+- To sign out or switch company, the user disconnects Hireko (Codex CLI: `codex mcp logout HirekoOpenPlugin`) and connects again.
 - Never ask for a password, token, or API key in chat, and never add Authorization headers yourself.
 
 ## Required arguments: `tenant` and `stage`
 
 - `tenant` is the company the user signed in with (lowercase, e.g. `acme`). If you don't know it yet, ask the user once and reuse it for the rest of the conversation. Calls for another company are rejected.
-- `stage`: this plugin connects to  production. Always pass `stage: "prod"`.
+- `stage`: this build of the plugin connects to **Hireko beta**. Always pass `stage: "beta"`.
 
 ## Tools
 
