@@ -1,0 +1,61 @@
+// Turns one facade HTTP response into a FacadeOutcome kind (docs/mcp-client-contract.md sections 3.1 and 5).
+import { JSON_RPC_ERROR_CODES, asPlainObject } from '../mcp-stdio/json-rpc.mjs';
+
+const EXPIRED_TOKEN_DESCRIPTION = 'The access token expired';
+const MISSING_TENANT_ERROR = 'invalid_request';
+
+function isJsonContentType(contentType) {
+  return typeof contentType === 'string' && contentType.toLowerCase().includes('application/json');
+}
+
+function parseJsonObject(bodyText) {
+  try {
+    return asPlainObject(JSON.parse(bodyText));
+  } catch {
+    return asPlainObject(undefined);
+  }
+}
+
+function parseJsonBody(contentType, bodyText) {
+  return isJsonContentType(contentType) ? parseJsonObject(bodyText) : asPlainObject(undefined);
+}
+
+function errorDataOf(body) {
+  return asPlainObject(asPlainObject(body.error).data);
+}
+
+const RPC_ERROR_KIND_BY_CODE = new Map([[JSON_RPC_ERROR_CODES.invalidParams, 'invalid-arguments']]);
+
+function kindOfRpcError(rpcError) {
+  return RPC_ERROR_KIND_BY_CODE.get(asPlainObject(rpcError).code) ?? 'rpc-error';
+}
+
+function kindOfResultBody(body) {
+  return 'result' in body ? 'result' : 'unexpected';
+}
+
+function kindOfSuccessBody(body) {
+  return 'error' in body ? kindOfRpcError(body.error) : kindOfResultBody(body);
+}
+
+function kindOfUnauthorized(body) {
+  return errorDataOf(body).error_description === EXPIRED_TOKEN_DESCRIPTION ? 'expired-token' : 'refused-credential';
+}
+
+function kindOfBadRequest(body) {
+  return errorDataOf(body).error === MISSING_TENANT_ERROR ? 'missing-tenant' : 'unexpected';
+}
+
+const KIND_BY_HTTP_STATUS = new Map([
+  [200, kindOfSuccessBody],
+  [202, () => 'accepted'],
+  [400, kindOfBadRequest],
+  [401, kindOfUnauthorized],
+  [403, () => 'stage-mismatch'],
+]);
+
+export function classifyFacadeResponse({ httpStatus, contentType, bodyText }) {
+  const body = parseJsonBody(contentType, bodyText);
+  const kindOf = KIND_BY_HTTP_STATUS.get(httpStatus) ?? (() => 'unexpected');
+  return { kind: kindOf(body), httpStatus, result: body.result, rpcError: body.error };
+}

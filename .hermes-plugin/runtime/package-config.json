@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "productName": "HirekoOpenPlugin",
+  "serverName": "hireko",
+  "host": "hermes",
+  "stage": "prod",
+  "packageVersion": "0.2.0",
+  "facadeMcpUrlTemplate": "https://fcuwnbl7yb.execute-api.us-west-1.amazonaws.com/prod/HirekoRecruiterFacadeService/stage/{stage}/tenant/{tenant}/mcp",
+  "recruiterDashboardOriginTemplate": "https://recruiter-{tenant}.hireko.ai",
+  "recruiterDashboardLocalProxyLoginUrlTemplate": "https://recruiter-{tenant}.hireko.ai/devicelogin/local-proxy/{hint}/login",
+  "recruiterDashboardTenantConfigurationUrlTemplate": "https://recruiter-{tenant}.hireko.ai/assets/Json/tenant_configuration.json",
+  "localProxyHint": "hermes",
+  "interactiveLoginWaitMilliseconds": 120000,
+  "facadeRequestTimeoutMilliseconds": 25000
+}

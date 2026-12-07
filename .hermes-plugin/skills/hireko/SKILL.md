@@ -1,28 +1,35 @@
 ---
 name: hireko
-description: "Hireko recruiting platform: check authentication, sign in via browser, create candidate screening interview links, and retrieve candidate match scores."
-argument-hint: "[stage] <tenant>"
+description: "Hireko recruiting platform: sign in via browser, check sign-in status, create candidate screening interview links, and retrieve candidate match scores."
+argument-hint: "<company name>"
 user-invocable: true
 disable-model-invocation: false
 ---
 
 # Hireko recruiting workflows for Hermes
 
-Use the tools exposed by the `hireko` MCP server (`auth_status`, `login_browser`, `logout`, `create_interview_link`, `get_interview_link`, `get_search_score`, `health`).
+Use the tools exposed by the `hireko` MCP server. Sign-in tools: `login`, `status`, `logout`, `open_console`. Hireko tools: `create_interview_link`, `get_interview_link`, `search_jobs`, `get_search_score`, `health`.
 
 ## 1. Authentication
 
-Call `auth_status` first to check if an active session exists.
+Call `status` first to check whether the user is signed in, and to which company.
 
-- **Browser sign-in:** When the user asks to sign in or if authentication is needed, call `login_browser({ tenant, stage })`. This opens the recruiter device login page in the default browser without asking for passwords in chat.
-- **Headless sign-in (CI/Docker):** In headless environments, credentials can be set via `HIREKO_USERNAME` and `HIREKO_PASSWORD` in `mcp_servers.hireko.env` (never ask the user to type passwords into chat).
-- **Sign out:** Call `logout({ tenant })` to end the session.
+- **Browser sign-in:** when the user asks to sign in, or a tool reports that sign-in is required, first call `login()` with no arguments: it uses `HIREKO_TENANT` from the Hermes `.env` when set. Only if it answers "Which Hireko company?", ask for the **company name** once (the `<company>` in `recruiter-<company>...`) and call `login({ tenant })`. This opens the company's Hireko login page in the default browser. Never ask for passwords in chat.
+- If `login` answers that sign-in is still pending, ask the user to finish signing in within the browser window, then call `status`.
+- After the first sign-in the Hireko tools appear. If they don't, restart Hermes; the plugin remembers the tools from the last sign-in.
+- Sign-in renews itself. When it can't, a tool reports that sign-in is required: call `login` again.
+- **Sign out:** call `logout`. To switch company, call `logout`, then `login` with the new company name.
+- `open_console` opens a local settings page in the browser (sign in, sign out, status).
 
-Only one tenant session is active at a time. Default stage is `beta` unless the user specifies `prod`.
+Only one company session is active at a time.
+
+## Never pass `tenant` or `stage`
+
+The plugin fills in the signed-in company and its own Hireko environment on every call. Leave `tenant` and `stage` out of every Hireko tool call; the only tool that takes a company name is `login`.
 
 ## 2. Creating Candidate Interview Links
 
-When the user asks to create or schedule an interview link:
+When the user asks to create a job or an interview link:
 
 ### ⚠️ STRICT RULES FOR INTERVIEW LINK CREATION:
 - **Never Reuse Previous Interview Details**:
@@ -52,21 +59,30 @@ When the user asks to create or schedule an interview link:
    - Ask ONLY: *"What is the name of the hiring company?"*
    - Wait for user response before asking the next question.
 
-5. **Start and Expiry Dates**:
-   - Ask ONLY: *"What are the start and expiry dates? (You can also reply 'default' to start today and remain active for 7 days)."*
+5. **Start Date and Time**:
+   - Ask when the interview should open, including timezone if unknown.
+6. **End Date and Time**:
+   - Ask when it should expire. Ensure it is after the start.
+7. **Recruiter Email**:
+   - Always ask: *"Which recruiter email address should I use for this job?"*
+   - Wait for the user's answer before calling `create_interview_link`.
+   - This question is mandatory for every new job, even when an email is available from authentication, profile, or previous jobs. Never silently reuse that email.
+   - If the user already supplied an email for this job, ask them to confirm it instead. Pass only the supplied or confirmed email as `recruiter_email`.
 
 ### Important Automation Rules:
-- **Do NOT ask for Job Description**: Synthesize a concise, professional job description automatically from the job title.
-- **Do NOT ask for Recruiter Email**: The authenticated recruiter's email is automatically injected by the backend proxy.
+- Generate a professional job description from the job title and collected details, including role overview, responsibilities, relevant skills and interview expectations. Do not invent company benefits, salary or experience requirements.
+- Show the description to the user and pass the full text in description for the recruiting backend and dashboard job.
+- Never create from a title alone or use placeholder descriptions.
+- Pass explicit dates and times with timezone; never silently default to today or seven days.
+- Use information supplied for this job and ask only for missing fields, one at a time. Always perform the recruiter-email question or confirmation in step 7.
 - **Do NOT combine steps**: Even if you know multiple fields are missing, ask for only the single next field.
 
 Once all details are collected, call `create_interview_link`:
-- `create_interview_link` triggers the AWS Step Function and automatically polls for up to 150 seconds for AI question generation to complete.
-- When status is `"COMPLETED"`, present the candidate `interview_link` (e.g. `https://interview-test.beta.hireko.ai/anonymousInterviewSession/job_...`) and `job_id` prominently to the user.
-- If the initial call returns `status: "STARTED"` or `"IN_PROGRESS"` after 150 seconds, inform the user that question generation is still in progress and call `get_interview_link({ external_job_group_id })` to continue polling for up to 150 seconds.
+- When the result carries the candidate `interview_link`, present it and the `job_id` prominently to the user.
+- If the result says question generation is still in progress, keep the returned `external_job_group_id`, tell the user, and call `get_interview_link({ external_job_group_id })` a little later.
 
 ## 3. Candidate Search & Match Scores
 
 When the user asks for candidate scores or job match relevance:
-1. Call `get_search_score({ job_id, tenant, stage })`.
+1. Call `get_search_score({ job_id })`.
 2. Format and summarize the candidate scoring breakdown clearly for the user.
