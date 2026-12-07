@@ -5,12 +5,11 @@
       "type": "stdio",
       "command": "node",
       "args": [
-        "${PLUGIN_ROOT}/index.mjs"
+        "${PLUGIN_ROOT}/runtime/main.mjs"
       ],
       "cwd": "${PLUGIN_ROOT}",
       "env": {
-        "PLUGIN_NAME": "HirekoOpenPlugin",
-        "HIREKO_CREDENTIAL_STORE": "file"
+        "HIREKO_TENANT": "${HIREKO_TENANT}"
       }
     }
   }

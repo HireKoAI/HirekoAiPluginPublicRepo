@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "hireko",
-  "version": "0.1.0",
-  "description": "Bring Hireko recruiting into Hermes. Create candidate screening interviews, share interview links, check interview creation status, and review candidate match scores through conversation. Connect your Hireko account to get started.",
+  "version": "0.2.0",
+  "description": "Bring Hireko recruiting into Hermes. Create candidate screening interviews, share interview links, check interview creation status, and review candidate match scores through conversation. Connect your Hireko account to get started. (beta)",
   "repository": "https://github.com/HireKoAI/HirekoAiPluginPublicRepo",
   "homepage": "https://hireko.ai",
   "license": "MIT",
@@ -28,7 +28,7 @@
     "com.nousresearch.hermes": {
       "interface": {
         "shortDescription": "Create screening interviews, share interview links, and review candidate match scores.",
-        "displayName": "hireko"
+        "displayName": "hireko (beta)"
       },
       "servers": {
         "hireko": {
