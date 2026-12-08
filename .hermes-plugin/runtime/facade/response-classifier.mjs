@@ -3,6 +3,8 @@ import { JSON_RPC_ERROR_CODES, asPlainObject } from '../mcp-stdio/json-rpc.mjs';
 
 const EXPIRED_TOKEN_DESCRIPTION = 'The access token expired';
 const MISSING_TENANT_ERROR = 'invalid_request';
+// The facade's own 403 body for a wrong stage (docs/mcp-client-contract.md section 5); any other 403 is unexpected.
+const STAGE_MISMATCH_MESSAGE = 'stage does not match this deployment';
 
 function isJsonContentType(contentType) {
   return typeof contentType === 'string' && contentType.toLowerCase().includes('application/json');
@@ -46,12 +48,16 @@ function kindOfBadRequest(body) {
   return errorDataOf(body).error === MISSING_TENANT_ERROR ? 'missing-tenant' : 'unexpected';
 }
 
+function kindOfForbidden(body) {
+  return asPlainObject(body.error).message === STAGE_MISMATCH_MESSAGE ? 'stage-mismatch' : 'unexpected';
+}
+
 const KIND_BY_HTTP_STATUS = new Map([
   [200, kindOfSuccessBody],
   [202, () => 'accepted'],
   [400, kindOfBadRequest],
   [401, kindOfUnauthorized],
-  [403, () => 'stage-mismatch'],
+  [403, kindOfForbidden],
 ]);
 
 export function classifyFacadeResponse({ httpStatus, contentType, bodyText }) {

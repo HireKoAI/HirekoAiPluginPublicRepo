@@ -1,5 +1,5 @@
-// Renews a Cognito session with the REFRESH_TOKEN_AUTH flow, by a plain
-// HTTPS request to the regional cognito-idp JSON API. No AWS SDK.
+// Renews a Cognito session with the REFRESH_TOKEN_AUTH flow, and revokes it on sign-out (RevokeToken),
+// by plain HTTPS requests to the regional cognito-idp JSON API. No AWS SDK.
 
 const COGNITO_REFRESH_TIMEOUT_MILLISECONDS = 10000;
 const DEFAULT_EXPIRES_IN_SECONDS = 3600;
@@ -20,6 +20,13 @@ export async function refreshWithCognito({ fetchFunction, clock, cognitoRegion, 
   return refreshedSessionFields(authenticationResult, clock);
 }
 
+/** Ends the session at Cognito (and every access token issued from it). Never throws: 'revoked' | 'failed'. */
+export async function revokeWithCognito({ fetchFunction, cognitoRegion, cognitoClientId, refreshToken }) {
+  const requestInit = cognitoRequestInit('RevokeToken', { Token: refreshToken, ClientId: cognitoClientId });
+  const response = await fetchFunction(cognitoEndpointFor(cognitoRegion), requestInit).catch(() => undefined);
+  return response?.ok ? 'revoked' : 'failed';
+}
+
 function requireRefreshCredential(refreshToken) {
   if (typeof refreshToken === 'string') return;
   throw new RefreshRejectedError('no refresh credential is stored');
@@ -30,17 +37,21 @@ function cognitoEndpointFor(cognitoRegion) {
 }
 
 function buildRefreshRequestInit(cognitoClientId, refreshToken) {
+  return cognitoRequestInit('InitiateAuth', {
+    AuthFlow: 'REFRESH_TOKEN_AUTH',
+    ClientId: cognitoClientId,
+    AuthParameters: { REFRESH_TOKEN: refreshToken },
+  });
+}
+
+function cognitoRequestInit(operation, requestBody) {
   return {
     method: 'POST',
     headers: {
       'Content-Type': 'application/x-amz-json-1.1',
-      'X-Amz-Target': 'AWSCognitoIdentityProviderService.InitiateAuth',
+      'X-Amz-Target': `AWSCognitoIdentityProviderService.${operation}`,
     },
-    body: JSON.stringify({
-      AuthFlow: 'REFRESH_TOKEN_AUTH',
-      ClientId: cognitoClientId,
-      AuthParameters: { REFRESH_TOKEN: refreshToken },
-    }),
+    body: JSON.stringify(requestBody),
     signal: AbortSignal.timeout(COGNITO_REFRESH_TIMEOUT_MILLISECONDS),
   };
 }
