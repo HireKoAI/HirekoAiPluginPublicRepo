@@ -5,7 +5,7 @@
 
 import { SignInPendingError, SignInRequiredError } from '../../errors/hireko-errors.mjs';
 import { fingerprintSecret } from '../../logging/logger.mjs';
-import { refreshWithCognito } from './cognito-refresh.mjs';
+import { refreshWithCognito, revokeWithCognito } from './cognito-refresh.mjs';
 
 const PROACTIVE_REFRESH_MARGIN_MILLISECONDS = 60000;
 
@@ -26,12 +26,13 @@ export function createSessionManager({
   tokenStore,
   interactiveLogin,
   refreshFunction = refreshWithCognito,
+  revokeFunction = revokeWithCognito,
   fetchFunction,
   clock,
   logger,
 }) {
   const manager = {
-    packageConfig, tokenStore, interactiveLogin, refreshFunction, fetchFunction, clock, logger,
+    packageConfig, tokenStore, interactiveLogin, refreshFunction, revokeFunction, fetchFunction, clock, logger,
     currentSession: undefined, lastKnownTenant: undefined, credentialEpoch: 0,
     signedInListeners: [], adoptionsByAttempt: new WeakMap(),
   };
@@ -180,12 +181,26 @@ function waitWithin(promise, waitMilliseconds, pendingErrorFactory) {
 }
 
 async function signOut(manager) {
-  await manager.loadSession();
+  const signedOutSession = await manager.loadSession();
   await manager.tokenStore.clear(manager.packageConfig.stage);
   manager.currentSession = undefined;
   manager.lastKnownTenant = undefined;
   manager.credentialEpoch += 1;
   manager.logger.info('signed_out', {});
+  // After the local sign-out, so a slow Cognito never delays it nor touches a newer sign-in.
+  await revokeAtCognito(manager, signedOutSession);
+}
+
+/** Sign-out ends the session at Cognito too; a Cognito outage never blocks the local sign-out. */
+async function revokeAtCognito(manager, session) {
+  if (typeof session?.refreshToken !== 'string') return;
+  const outcome = await manager.revokeFunction({
+    fetchFunction: manager.fetchFunction,
+    cognitoRegion: session.cognitoRegion,
+    cognitoClientId: session.cognitoClientId,
+    refreshToken: session.refreshToken,
+  });
+  manager.logger.info('session_revoked_at_cognito', { outcome });
 }
 
 function recoverFromUnauthorized(manager, reason, userInitiated) {
