@@ -18,6 +18,9 @@ const COMMON_RESPONSE_HEADERS = [
   ['Referrer-Policy', 'no-referrer'],
   ['X-Content-Type-Options', 'nosniff'],
   ['Vary', 'Origin'],
+  // One-shot listener: never keep a connection alive. A pooled socket would outlive close() and be
+  // reused against the next listener bound to the same port, failing with "other side closed".
+  ['Connection', 'close'],
 ];
 
 const CORS_RESPONSE_HEADERS = [

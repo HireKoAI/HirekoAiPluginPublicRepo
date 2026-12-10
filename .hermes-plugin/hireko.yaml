@@ -2,8 +2,8 @@ name: hireko
 title: Hireko
 repo: https://github.com/HireKoAI/HirekoAiPluginPublicRepo
 subdir: .hermes-plugin
-sha: e1c60a4434445af2989c30192c76d9dcb9a84d70
-version: "0.2.0"
+sha: c17e63984743fb0ecf1d9653881709187b67917f
+version: "0.3.0"
 image: https://raw.githubusercontent.com/HireKoAI/HirekoAiPluginPublicRepo/hermes/.hermes-plugin/assets/hireko-image.png
 description: >-
   Bring Hireko recruiting into Hermes. Create candidate screening interviews,
