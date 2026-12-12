@@ -1,0 +1,48 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "hireko-open-plugin",
+  "version": "0.3.0",
+  "description": "Hireko recruiting for Codex: create AI screening interview links, search jobs, and review candidate match scores, with Hireko sign-in through a local helper.",
+  "author": {
+    "name": "Digvijay Gore",
+    "email": "developer_hireko@hireko.ai",
+    "url": "https://hireko.ai"
+  },
+  "homepage": "https://hireko.ai",
+  "repository": "https://github.com/HireKoAI/HirekoAiPluginPublicRepo",
+  "license": "MIT",
+  "keywords": [
+    "hireko",
+    "recruiting",
+    "recruiter",
+    "hiring",
+    "interview",
+    "screening",
+    "candidates",
+    "job-search"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Hireko",
+        "shortDescription": "AI screening interview links, job search, and candidate match scores",
+        "longDescription": "Connect Codex to your company's Hireko recruiting workspace through a small local helper. Sign in with your Hireko company login, create AI screening interview links, search your jobs by skills, and review candidate scores, percentiles and assessment status in plain English.",
+        "developerName": "Hireko",
+        "category": "Productivity",
+        "websiteURL": "https://hireko.ai",
+        "privacyPolicyURL": "https://hireko.ai/privacy",
+        "defaultPrompt": [
+          "Sign in to Hireko, then show our open jobs that need Python and AWS."
+        ],
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "brandColor": "#0F766E",
+        "termsOfServiceURL": "https://hireko.ai/terms",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      }
+    }
+  }
+}
