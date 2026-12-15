@@ -6,7 +6,7 @@
   },
   "plugins": [
     {
-      "name": "hireko-open-plugin-grok",
+      "name": "hireko",
       "description": "Hireko recruiting for Grok Build (formerly Cursor): create AI screening interview links, search jobs, and review candidate match scores, with secure Hireko sign-in.",
       "source": "./grok-plugin"
     }

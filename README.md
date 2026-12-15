@@ -6,7 +6,7 @@ The plugin itself is in [`grok-plugin/`](grok-plugin/). Its [README](grok-plugin
 
 ## Install
 
-An admin imports this branch as a Grok Build team marketplace (**Dashboard -> Plugins & MCPs -> Team marketplaces -> New marketplace -> Import from a repository**, with this branch's URL; the catalog is [`.cursor-plugin/marketplace.json`](.cursor-plugin/marketplace.json)) and users install **hireko-open-plugin-grok** from **Customize**, as in [xAI's plugins guide](https://docs.grok.com/build/agents-window/plugins); or copy [`grok-plugin/`](grok-plugin/) to `~/.cursor/plugins/local/hireko-open-plugin-grok`. The plugin runs a small local helper, so it needs Node.js 20 or newer.
+An admin imports this branch as a Grok Build team marketplace (**Dashboard -> Plugins & MCPs -> Team marketplaces -> New marketplace -> Import from a repository**, with this branch's URL; the catalog is [`.cursor-plugin/marketplace.json`](.cursor-plugin/marketplace.json)) and users install **hireko** from **Customize**, as in [xAI's plugins guide](https://docs.grok.com/build/agents-window/plugins); or copy [`grok-plugin/`](grok-plugin/) to `~/.cursor/plugins/local/hireko`. The plugin runs a small local helper, so it needs Node.js 20 or newer.
 
 Then ask Grok Build to sign in to Hireko (the `login` tool). Your browser opens your company's usual Hireko login page; you sign in there with your Hireko company name and your usual recruiter login.
 
