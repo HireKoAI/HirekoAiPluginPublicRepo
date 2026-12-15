@@ -1,0 +1,5 @@
+interface:
+  display_name: "Hireko recruiting"
+  short_description: "Draft screening interviews and find Hireko jobs and results"
+policy:
+  allow_implicit_invocation: false
