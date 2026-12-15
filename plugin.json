@@ -1,0 +1,27 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "hireko-chatgpt",
+  "version": "0.3.1",
+  "description": "Connect ChatGPT to your company's Hireko jobs, interview links, and candidate match scores.",
+  "author": { "name": "Hireko", "url": "https://hireko.ai" },
+  "homepage": "https://hireko.ai",
+  "repository": "https://github.com/HireKoAI/HirekoAiPluginPublicRepo",
+  "license": "MIT",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Hireko",
+        "shortDescription": "Hireko recruiting tools",
+        "longDescription": "For recruiters with a Hireko account. Find jobs in your Hireko workspace, create or look up AI screening interview links, and review candidate match scores. Connect and authorize your company account through Hireko sign-in before using recruiting tools.",
+        "developerName": "Hireko",
+        "category": "Productivity",
+        "websiteURL": "https://hireko.ai",
+        "supportURL": "https://hireko.ai/contact/",
+        "privacyPolicyURL": "https://hireko.ai/privacy",
+        "termsOfServiceURL": "https://hireko.ai/terms",
+        "composerIcon": "./assets/logo.png",
+        "logo": "./assets/logo.png"
+      }
+    }
+  }
+}
