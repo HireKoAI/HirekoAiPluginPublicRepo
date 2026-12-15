@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "hireko": {
+      "command": "node",
+      "args": [
+        "${PLUGIN_ROOT}/runtime/main.mjs"
+      ],
+      "cwd": "${PLUGIN_ROOT}"
+    }
+  }
+}
