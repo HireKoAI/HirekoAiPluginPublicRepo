@@ -1,0 +1,31 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "hireko",
+  "displayName": "Hireko (beta)",
+  "version": "0.3.1",
+  "description": "Hireko.ai Recruiting (beta): Connect your Hireko workspace to create AI screening interview links, search jobs by skill, and review candidate match scores.",
+  "logo": "assets/logo.png",
+  "suggestedPrompts": [
+    "Sign in to Hireko and check my connection status",
+    "Search our open jobs that require Python and AWS",
+    "Create a 30-minute AI screening interview link for a Senior Backend Engineer"
+  ],
+  "author": {
+    "name": "Hireko",
+    "email": "developer_hireko@hireko.ai",
+    "url": "https://hireko.ai"
+  },
+  "homepage": "https://hireko.ai",
+  "repository": "https://github.com/HireKoAI/HirekoAiPluginPublicRepo",
+  "license": "MIT",
+  "keywords": [
+    "hireko",
+    "recruiting",
+    "recruiter",
+    "hiring",
+    "interview",
+    "screening",
+    "candidates",
+    "job-search"
+  ]
+}
