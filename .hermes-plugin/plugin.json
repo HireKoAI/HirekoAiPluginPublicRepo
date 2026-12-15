@@ -1,0 +1,40 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "hireko",
+  "version": "0.3.0",
+  "description": "Bring Hireko recruiting into Hermes. Create candidate screening interviews, share interview links, check interview creation status, and review candidate match scores through conversation. Connect your Hireko account to get started.",
+  "repository": "https://github.com/HireKoAI/HirekoAiPluginPublicRepo",
+  "homepage": "https://hireko.ai",
+  "license": "MIT",
+  "author": {
+    "name": "Mohan Ajay",
+    "email": "developer_hireko@hireko.ai",
+    "url": "https://hireko.ai"
+  },
+  "keywords": [
+    "mcp",
+    "hireko",
+    "recruiter",
+    "gateway",
+    "proxy",
+    "cognito",
+    "auth-injection",
+    "flat-tools",
+    "multi-tenant",
+    "logout",
+    "login"
+  ],
+  "extensions": {
+    "com.nousresearch.hermes": {
+      "interface": {
+        "shortDescription": "Create screening interviews, share interview links, and review candidate match scores.",
+        "displayName": "hireko"
+      },
+      "servers": {
+        "hireko": {
+          "timeout": 200
+        }
+      }
+    }
+  }
+}
