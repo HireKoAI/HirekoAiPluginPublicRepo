@@ -3,7 +3,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![MCP](https://img.shields.io/badge/MCP-local%20stdio-blue.svg)](https://modelcontextprotocol.io)
 
-**Hireko** connects **Google Antigravity** (the desktop App, the IDE and the `agy` CLI) to your company's [Hireko](https://hireko.ai) recruiting workspace. Recruiters can create AI screening interview links, search open jobs, and review candidate match scores in plain English.
+**Hireko.ai** connects **Google Antigravity** (the desktop App, the IDE and the `agy` CLI) to your company's [Hireko](https://hireko.ai) recruiting workspace. Recruiters can create AI screening interview links, search open jobs, and review candidate match scores in plain English.
 
 On your own computer, install this plugin: it runs a small local helper and signs you in through your browser. Antigravity Remote Agents and remote terminals can't run that helper; they connect to Hireko as a remote server instead (see [Remote sign-in](#remote-sign-in)).
 
@@ -21,7 +21,7 @@ On your own computer, install this plugin: it runs a small local helper and sign
 | `get_search_score` | Returns candidate scores, percentiles and assessment status for a job | *"Give me the candidate scores for job job_123."* |
 | `health` | Checks that the Hireko service is reachable | *"Is Hireko reachable?"* |
 
-## Install (desktop)
+## Install (Desktop)
 
 You need a Hireko recruiter account and **Node.js 20** or newer on your `PATH`. The steps follow Google's [Antigravity plugins guide](https://antigravity.google/docs/plugins).
 
@@ -40,18 +40,18 @@ agy plugin install ./hireko-antigravity
 
 For Hireko beta, use `--branch beta/antigravity`. Instead of `agy plugin install`, you can also copy the folder into `~/.gemini/config/plugins/` (every workspace) or `<workspace>/.agents/plugins/` (one workspace).
 
-**Update:** each Hireko release replaces the branch with one fresh commit, so `git pull` does not work. Run `git -C hireko-antigravity fetch --depth 1 origin antigravity && git -C hireko-antigravity reset --hard FETCH_HEAD`, then `agy plugin install ./hireko-antigravity` again. Marketplace installs in the App update when Hireko publishes a new plugin version.
+To update a branch install, run `git -C hireko-antigravity pull --ff-only` to update from its tracked branch, then `agy plugin install ./hireko-antigravity` again. If an older single-commit release has diverged, keep the old checkout and any local work. Repeat the clone and install steps in a new directory. Marketplace installs in the App update when Hireko publishes a new plugin version.
 
 **Uninstall:** `agy plugin uninstall hireko`.
 
-## Sign in (desktop)
+## Sign in (Desktop)
 
 1. Invoke `/hireko` or ask Antigravity to sign in to Hireko (`login`) with your company name: the `<company>` in your Hireko address `recruiter-<company>.<your Hireko domain>`.
 2. Your browser opens your company's usual Hireko login page. Sign in there; you never type your password into the chat.
 3. The browser confirms sign-in is complete, and the Hireko tools become available. If they do not appear right away, start a new session or restart Antigravity once.
 4. Sign-in renews itself. To sign out, ask to sign out of Hireko (`logout`). To switch company, sign out and sign in with the other company name.
 
-## Remote sign-in
+## Remote Sign-in
 
 For Antigravity **Remote Agents**, or an `agy` CLI on a remote machine (SSH, a container), connect to Hireko's remote MCP server instead of the local plugin. This follows Google's standard OAuth flow for MCP servers (Antigravity docs, *MCP*): Antigravity registers itself with Hireko's sign-in service, so you enter no client ID or secret.
 
