@@ -28,18 +28,18 @@ You need a Hireko recruiter account and Node.js 20 or newer on your `PATH`. The 
 **From your team marketplace** (Grok Build Teams or Enterprise plan; on Enterprise only an admin adds it):
 
 1. An admin opens **Dashboard -> Plugins & MCPs**, and in **Team marketplaces** clicks **New marketplace**.
-2. Choose **Import from a repository** and paste the URL of this branch: `https://github.com/HireKoAI/HirekoAiPluginPublicRepo/tree/grok` (`.../tree/beta/grok` for Hireko beta). Connect GitHub if Grok Build asks. If **hireko-open-plugin-grok** does not appear after the import, use **From this branch** below.
-3. In **Manage marketplace**, choose **Add plugins from a repository** with the same branch URL, and review and add **hireko-open-plugin-grok**.
+2. Choose **Import from a repository** and paste the URL of this branch: `https://github.com/HireKoAI/HirekoAiPluginPublicRepo/tree/grok` (`.../tree/beta/grok` for Hireko beta). Connect GitHub if Grok Build asks. If **hireko** does not appear after the import, use **From this branch** below.
+3. In **Manage marketplace**, choose **Add plugins from a repository** with the same branch URL, and review and add **hireko**.
 4. Still in **Manage marketplace**, set **Marketplace access**, optionally turn on **Enable auto refresh** (GitHub only; needs the Cursor GitHub App installed on the repository), and save.
-5. Each user opens **Customize** in the sidebar, finds **hireko-open-plugin-grok**, selects **Install** and chooses a project or user scope.
+5. Each user opens **Customize** in the sidebar, finds **hireko**, selects **Install** and chooses a project or user scope.
 
 **From this branch** (any plan):
 
 1. Clone the branch: `git clone --depth 1 --branch grok --single-branch https://github.com/HireKoAI/HirekoAiPluginPublicRepo.git hireko-grok` (`--branch beta/grok` for Hireko beta).
-2. Copy the `grok-plugin` folder to `~/.cursor/plugins/local/hireko-open-plugin-grok`.
+2. Copy the `grok-plugin` folder to `~/.cursor/plugins/local/hireko`.
 3. Allow local plugin imports in Grok Build settings (on Enterprise it is off by default), then restart Grok Build or run **Developer: Reload Window**.
 
-**Update:** each Hireko release replaces the branch with one fresh commit, so `git pull` does not work. Run `git -C hireko-grok fetch --depth 1 origin grok && git -C hireko-grok reset --hard FETCH_HEAD`, copy the `grok-plugin` folder again over `~/.cursor/plugins/local/hireko-open-plugin-grok` and reload. A team marketplace picks up a release with **Refresh** (or **Enable auto refresh**, at most every 10 minutes); running Cloud Agents keep the version they started with.
+To update a branch install, run `git -C hireko-grok pull --ff-only` to update from its tracked branch. Copy the `grok-plugin` folder again over `~/.cursor/plugins/local/hireko` and reload. If an older single-commit release has diverged, keep the old checkout and any local work. Repeat the clone and copy steps from a new directory. A team marketplace picks up a release with **Refresh** (or **Enable auto refresh**, at most every 10 minutes). Running Cloud Agents keep the version they started with.
 
 ## Sign in (desktop)
 
