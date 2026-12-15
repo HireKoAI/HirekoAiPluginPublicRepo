@@ -1,0 +1,11 @@
+{
+  "name": "hireko-grok-remote",
+  "version": "0.3.1",
+  "description": "Connect Grok Build to your company's Hireko recruiting tools with Hireko sign-in.",
+  "author": { "name": "Hireko", "url": "https://hireko.ai" },
+  "homepage": "https://hireko.ai",
+  "repository": "https://github.com/HireKoAI/HirekoAiPluginPublicRepo",
+  "license": "MIT",
+  "logo": "assets/logo.png",
+  "mcpServers": "mcp.json"
+}

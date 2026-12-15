@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "hireko": {
+      "url": "https://owy3mtsj75.execute-api.us-west-2.amazonaws.com/hirekomcpoauthservice/stage/beta/tenant/alltenants/mcp"
+    }
+  }
+}
