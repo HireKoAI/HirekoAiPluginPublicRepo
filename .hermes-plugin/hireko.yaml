@@ -2,13 +2,18 @@ name: hireko
 title: Hireko
 repo: https://github.com/HireKoAI/HirekoAiPluginPublicRepo
 subdir: .hermes-plugin
-sha: d0391ea141de32331c85b353d8c4859da4ad1705
-version: "0.3.1"
+sha: c17e63984743fb0ecf1d9653881709187b67917f
+version: "0.3.2"
 image: https://raw.githubusercontent.com/HireKoAI/HirekoAiPluginPublicRepo/hermes/.hermes-plugin/assets/hireko-image.png
 description: >-
-  Bring Hireko recruiting into Hermes. Create candidate screening interviews,
-  share interview links, check interview creation status, and review candidate match scores
-  through conversation. Connect your Hireko account to get started.
+  Find jobs by title or skill, create screening links to share with candidates,
+  and review candidate match scores in Hermes.
+  Disclosure — A helper on your computer sends your recruiting requests and
+  access token to Hireko. You sign in on your company’s Hireko page, and Hireko’s
+  sign-in provider renews your session. The plugin uses a connection limited to
+  your computer for browser sign-in and the optional settings page. Hermes
+  profiles under the same computer account share sign-in tokens stored in the
+  macOS Keychain or a private file.
 maintainer: HireKoAI
 tier: community
 category: tools
