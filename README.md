@@ -1,30 +1,35 @@
 # Hireko for Claude
 
-Connect your Hireko recruiter account to search jobs, create interview links and get a link to the job’s Results page in Hireko. Works in Claude on the web, Claude Desktop and Claude Code. Nothing runs on your computer: the plugin connects Claude to Hireko's hosted server, and you sign in on Hireko's own page.
+Start creation of a job and an AI video screening interview from Claude using your Hireko recruiter account. Hireko hosts this remote connector and sign-in for Claude on the web and Claude Desktop.
 
-## Install and connect
+## Connect
 
-1. Install the **Hireko** plugin from the Claude directory. The plugin brings the Hireko connector with it, so there is no URL to type.
-2. Connect Hireko:
-   - **Claude on the web or Claude Desktop:** open **Customize → Connectors**, find **HirekoOpenPlugin** (added by the Hireko plugin) and choose **Connect**.
-   - **Claude Code:** run `/mcp`, choose **HirekoOpenPlugin** and then **Authenticate**.
-3. On Hireko's sign-in page, enter your **company** (the `<company>` in your recruiter site address `recruiter-<company>.hireko.ai`) and sign in with your recruiter account. Hireko returns you to Claude.
-4. Ask Claude, “Show me only the Hireko Results link for job_123.” Replace `job_123` with your job ID. Open the link to see job details, watch available interview videos and read summaries.
-
-To change company, disconnect Hireko and connect again.
-
-## Without the plugin
-
-You can also add Hireko as a custom connector. Open **Customize → Connectors**, add a custom connector named **Hireko** with the URL below and choose **Connect**. If Claude asks how to register the OAuth client, select **Register automatically**.
+Add Hireko as a custom connector; these instructions do not assume a Claude directory listing. In Claude’s connector settings, choose **Add → Add custom connector**, enter the URL below, and continue. Review the connector name and choose **OAuth** with **Automatic registration (DCR)**, then add the connector and choose **Connect**. For Team or Enterprise, ask an authorized owner to add the connector in the organization’s connector settings first. See [Claude’s custom connector instructions](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp) for the current interface.
 
 ```text
-https://owy3mtsj75.execute-api.us-west-2.amazonaws.com/hirekomcpoauthservice/stage/beta/tenant/alltenants/mcp
+https://owy3mtsj75.execute-api.us-west-2.amazonaws.com/hirekomcpoauthservice/stage/beta/tenant/alltenants/claude/mcp
 ```
 
-## Data and access
+Sign in on Hireko’s page with your company and recruiter account. Review the requested access and enter credentials only on that page, never in chat. To change company, disconnect and reconnect. If your session expires, reconnect; for permission errors, contact your Hireko administrator.
 
-Claude sends tool requests to Hireko on behalf of the signed-in recruiter, and results can include candidate details and scores even when you ask Claude to display only a link. Claude keeps the sign-in; enter credentials only on the Hireko sign-in page, never in chat. If your session expires, Claude asks you to connect Hireko again. If a tool reports insufficient permissions, ask your Hireko administrator for access.
+**Claude Code:** use the existing [Claude desktop plugin](https://github.com/Hireko-Harness-Public-Integration/claude_local_harness_hireko_plugin) and its browser sign-in instructions. This remote connector does not support Claude Code’s localhost OAuth callback.
 
-For the local helper with browser loopback sign-in in Claude Code, use the `claude_desktop` branch (`beta/claude_desktop` for beta). Desktop installations that previously followed `main` or `claude` can select that branch to keep the local sign-in flow.
+## What creation does
+
+The restricted connector exposes one tool, `create_ai_video_link`. It starts creation of a job and an AI screening interview through Hireko’s interview creation service. This is a screening workflow: Hireko may automatically assess participant responses. Every participant must give the required recording consent in Hireko before recording begins.
+
+Provide the job title, description, company, location, availability dates and interview duration. Review the full preview, including the signed-in account email that may receive the setup notification, and explicitly confirm creation before Claude submits it.
+
+Normal creation returns **pending**, not an immediately usable link. Check the original setup in Hireko and the signed-in account email for the completion notification. If the setup is already generated, the response can return its ready interview URL. Share only a ready URL that Hireko actually returned. Creation does not automatically send an invitation to an applicant; sharing the ready link with an applicant is a separate step.
+
+If the request is pending, delayed or its outcome is unknown, **do not resubmit or automatically retry creation**. Check the original setup in Hireko and the signed-in account mailbox before taking further action. A timeout does not prove creation failed.
+
+## Data, permissions and hosted guidance
+
+Claude receives the job details you submit and the creation status or ready link. In restricted mode, this connector does not retrieve candidate scores, rankings, results or recordings and does not make hiring decisions. Recruiters must use their own judgment; connector availability does not establish policy approval.
+
+Hireko’s operator controls two possible service modes: the restricted creation workflow shipped here, and a separately enabled full Hireko tool set that can include job search, interview link lookups and assessment scores. Full mode is not available through this package as currently shipped. A change to broader permissions requires an updated capability disclosure, fresh sign-in and explicit consent to the additional access; existing restricted consent does not authorize it.
+
+Recruiting guidance is hosted by Hireko and available through MCP skills, resources and initialization instructions. The package contains no bundled skill. Its hosted guidance follows the restricted screening creation workflow; score retrieval is unavailable here.
 
 [Privacy policy](https://hireko.ai/privacy) · [MIT license](LICENSE) · Support: developer_hireko@hireko.ai
