@@ -3,7 +3,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![MCP](https://img.shields.io/badge/MCP-local%20stdio-blue.svg)](https://modelcontextprotocol.io)
 
-**Hireko for Claude** connects Claude Code to your company's [Hireko](https://hireko.ai) recruiting workspace. Recruiters can create AI screening interview links, look up their jobs, and review candidate match scores by asking Claude in plain English.
+**Hireko for Claude** connects Claude Code to your company's [Hireko](https://hireko.ai) recruiting workspace. Recruiters can create AI screening interview links, look up their jobs, and get a link to review interviews in Hireko.
 
 ## What you can do
 
@@ -16,7 +16,7 @@
 | `create_interview_link` | Creates a job and its AI screening interview link (title, description, company, location, dates, interview length) | *"Create a 30-minute screening interview link for a Senior Backend Engineer at Acme, remote, open for the next two weeks."* |
 | `get_interview_link` | Fetches the interview link of a job created earlier | *"Is the interview link for that job ready yet?"* |
 | `search_jobs` | Lists your company's jobs that match given skills | *"Show our open jobs that need Python and AWS."* |
-| `get_search_score` | Returns candidate scores, percentiles and assessment status for a job | *"Give me the candidate scores for job job_123."* |
+| `get_search_score` | Provides a link to the job’s Results page in Hireko. Open the link to see job details, watch available interview videos and read summaries. | *"Show me only the Hireko Results link for job_123."* |
 | `health` | Checks that the Hireko service is reachable | *"Is Hireko reachable?"* |
 
 ## Sign in
