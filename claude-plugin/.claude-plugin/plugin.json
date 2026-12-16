@@ -1,7 +1,7 @@
 {
   "name": "hireko-open-plugin",
-  "version": "0.4.3",
-  "description": "Hireko AI screening for Claude: create a job and an AI video screening interview link with secure Hireko sign-in.",
+  "version": "0.4.4",
+  "description": "Create a job and a link to a video call with AI for candidate screening. Hireko may automatically assess responses.",
   "repository": "https://github.com/HireKoAI/HirekoAiPluginPublicRepo",
   "homepage": "https://hireko.ai",
   "privacyPolicyUrl": "https://hireko.ai/privacy",
@@ -9,9 +9,10 @@
   "keywords": [
     "hireko",
     "recruiting",
-    "interview",
     "screening",
-    "video"
+    "video",
+    "ai",
+    "assessment"
   ],
   "author": {
     "name": "Digvijay Gore",
