@@ -1,6 +1,6 @@
 {
   "name": "hireko-open-plugin",
-  "version": "0.4.4",
+  "version": "0.4.5",
   "description": "Create a job and a link to a video call with AI for candidate screening. Hireko may automatically assess responses.",
   "repository": "https://github.com/HireKoAI/HirekoAiPluginPublicRepo",
   "homepage": "https://hireko.ai",

@@ -2,12 +2,14 @@
 
 Create a job and a link to a video call with AI for candidate screening using your Hireko recruiter account. Hireko may automatically assess responses. Hireko hosts this remote connector and sign-in for Claude on the web and Claude Desktop.
 
+The Claude connector uses Restricted mode.
+
 ## Connect
 
 Add Hireko as a custom connector; these instructions do not assume a Claude directory listing. In Claude’s connector settings, choose **Add → Add custom connector**, enter the URL below, and continue. Review the connector name and choose **OAuth** with **Automatic registration (DCR)**, then add the connector and choose **Connect**. For Team or Enterprise, ask an authorized owner to add the connector in the organization’s connector settings first. See [Claude’s custom connector instructions](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp) for the current interface.
 
 ```text
-https://g9i0f9d0uk.execute-api.us-west-1.amazonaws.com/hirekomcpoauthservice/stage/prod/tenant/alltenants/claude/mcp
+https://g9i0f9d0uk.execute-api.us-west-1.amazonaws.com/hirekomcpoauthservice/stage/prod/tenant/alltenants/restricted/mcp
 ```
 
 Sign in on Hireko’s page with your company and recruiter account. Review the requested access and enter credentials only on that page, never in chat. To change company, disconnect and reconnect. If your session expires, reconnect; for permission errors, contact your Hireko administrator.
@@ -26,10 +28,10 @@ If the request is pending, delayed or its outcome is unknown, **do not resubmit 
 
 ## Data, permissions and hosted guidance
 
-Claude receives the job details you submit and the creation status or ready link. In restricted mode, this connector does not retrieve candidate scores, rankings, results or recordings and does not make hiring decisions. Recruiters must use their own judgment; connector availability does not establish policy approval.
+Claude receives the job details you submit and the creation status or ready link. Restricted mode does not retrieve candidate scores, rankings, results or recordings and does not make hiring decisions. Recruiters must use their own judgment; connector availability does not establish policy approval.
 
-Hireko’s operator controls two possible service modes: the restricted creation workflow shipped here, and a separately enabled full Hireko tool set that can include job search, screening link lookups and assessment scores. Full mode is not available through this package as currently shipped. A change to broader permissions requires an updated capability disclosure, fresh sign-in and explicit consent to the additional access; existing restricted consent does not authorize it.
+Restricted grants keep their existing permissions. Broader access requires separate approval, an updated disclosure, fresh sign-in and explicit consent to the additional permissions. Routine service updates that keep the same connection and permissions do not require a new sign-in.
 
-Recruiting guidance is hosted by Hireko and available through MCP skills, resources and initialization instructions. The package contains no bundled skill. Its hosted guidance follows the restricted screening creation workflow; score retrieval is unavailable here.
+Hireko hosts the `hireko-ai-video-link` skill and screening workflow instructions through MCP. The package contains no bundled skill.
 
 [Privacy policy](https://hireko.ai/privacy) · [MIT license](LICENSE) · Support: developer_hireko@hireko.ai
