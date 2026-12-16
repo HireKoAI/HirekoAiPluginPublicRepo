@@ -1,6 +1,6 @@
 # Hireko for Claude
 
-This repository publishes the **Hireko** plugin for Claude. It connects Claude to your company's [Hireko](https://hireko.ai) recruiting workspace, so recruiters can create AI screening interview links, search their jobs, and review candidate match scores by asking Claude in plain English.
+This repository publishes the **Hireko** plugin for Claude. It connects Claude to your company's [Hireko](https://hireko.ai) recruiting workspace, so recruiters can create AI screening interview links, search their jobs, and get a link to the job’s Results page in Hireko. Open the link to see job details, watch available interview videos and read summaries.
 
 The plugin itself is in [`claude-plugin/`](claude-plugin/). Its [README](claude-plugin/README.md) covers the tools, how sign-in works, and exactly what data is sent where.
 
