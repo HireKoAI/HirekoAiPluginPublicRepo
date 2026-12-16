@@ -4,7 +4,7 @@
   "serverName": "hireko",
   "host": "hermes",
   "stage": "prod",
-  "packageVersion": "0.3.1",
+  "packageVersion": "0.3.2",
   "facadeMcpUrlTemplate": "https://fcuwnbl7yb.execute-api.us-west-1.amazonaws.com/prod/HirekoRecruiterFacadeService/stage/{stage}/tenant/{tenant}/mcp",
   "recruiterDashboardOriginTemplate": "https://recruiter-{tenant}.hireko.ai",
   "recruiterDashboardLocalProxyLoginUrlTemplate": "https://recruiter-{tenant}.hireko.ai/devicelogin/local-proxy/{hint}/login",
