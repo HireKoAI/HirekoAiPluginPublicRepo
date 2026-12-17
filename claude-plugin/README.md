@@ -2,17 +2,19 @@
 
 Create a job and a link to a video call with AI for candidate screening using your Hireko recruiter account. Hireko may automatically assess responses. Hireko hosts this remote connector and sign-in for Claude on the web and Claude Desktop.
 
-The Claude connector uses Restricted mode.
+The Claude connector uses Restricted mode. The `claude` part of the URL is a public routing name. Access comes from your Hireko sign-in and the app’s existing authorization.
 
 ## Connect
 
 Add Hireko as a custom connector; these instructions do not assume a Claude directory listing. In Claude’s connector settings, choose **Add → Add custom connector**, enter the URL below, and continue. Review the connector name and choose **OAuth** with **Automatic registration (DCR)**, then add the connector and choose **Connect**. For Team or Enterprise, ask an authorized owner to add the connector in the organization’s connector settings first. See [Claude’s custom connector instructions](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp) for the current interface.
 
 ```text
-https://owy3mtsj75.execute-api.us-west-2.amazonaws.com/hirekomcpoauthservice/stage/beta/tenant/alltenants/restricted/mcp
+https://owy3mtsj75.execute-api.us-west-2.amazonaws.com/hirekomcpoauthservice/stage/beta/tenant/alltenants/restricted/claude/mcp
 ```
 
 Sign in on Hireko’s page with your company and recruiter account. Review the requested access and enter credentials only on that page, never in chat. To change company, disconnect and reconnect. If your session expires, reconnect; for permission errors, contact your Hireko administrator.
+
+If you already have a saved custom connector at the previous URL, you can keep using it. To move, connect to the new URL once, including when a package update changes the configured URL. Claude may reuse your Hireko sign-in session. Simply opening a new chat keeps the existing connection. Keep the old connection until the new one works. Moving back also requires connecting to the destination URL.
 
 **Claude Code:** use the existing [Claude desktop plugin](https://github.com/Hireko-Harness-Public-Integration/claude_local_harness_hireko_plugin) and its browser sign-in instructions. This remote connector does not support Claude Code’s localhost OAuth callback.
 
@@ -30,7 +32,7 @@ If the request is pending, delayed or its outcome is unknown, **do not resubmit 
 
 Claude receives the job details you submit and the creation status or ready link. Restricted mode does not retrieve candidate scores, rankings, results or recordings and does not make hiring decisions. Recruiters must use their own judgment; connector availability does not establish policy approval.
 
-Restricted grants keep their existing permissions. Broader access requires separate approval, an updated disclosure, fresh sign-in and explicit consent to the additional permissions. Routine service updates that keep the same connection and permissions do not require a new sign-in.
+Restricted grants keep their existing permissions. Broader access requires separate approval, an updated disclosure, fresh sign-in and explicit consent to the additional permissions. Routine tool changes on the same URL use your existing valid sign-in and app permissions. Open a new session to discover the current tools.
 
 Hireko hosts the `hireko-ai-video-link` skill and screening workflow instructions through MCP. The package contains no bundled skill.
 
