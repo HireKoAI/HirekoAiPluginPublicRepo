@@ -1,6 +1,6 @@
 {
   "HirekoOpenPlugin": {
     "type": "http",
-    "url": "https://g9i0f9d0uk.execute-api.us-west-1.amazonaws.com/hirekomcpoauthservice/stage/prod/tenant/alltenants/restricted/mcp"
+    "url": "https://g9i0f9d0uk.execute-api.us-west-1.amazonaws.com/hirekomcpoauthservice/stage/prod/tenant/alltenants/restricted/claude/mcp"
   }
 }
