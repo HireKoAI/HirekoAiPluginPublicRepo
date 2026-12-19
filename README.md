@@ -14,7 +14,7 @@ For a first install on macOS or Linux, run this Git command in a terminal. It in
 git clone --depth 1 https://github.com/Hireko-Harness-Public-Integration/cursor_local_harness_hireko_plugin.git ~/.cursor/plugins/local/hireko-open-plugin
 ```
 
-1. Allow third-party plugins in settings. Open the command palette and run **Developer: Reload Window**.
+1. Run **Developer: Reload Window** from the command palette. On Enterprise, an admin must enable **Allow local plugin imports** under **Dashboard → Settings → Marketplace and plugins**.
 2. Ask Grok Build **“Sign me in to Hireko.”**
 3. Sign in with your recruiter account in the browser. Use `acme` if your company address starts with `recruiter-acme`. Enter your password only on Hireko’s page.
 
