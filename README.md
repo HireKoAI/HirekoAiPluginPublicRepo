@@ -1,17 +1,82 @@
-# Hireko for Grok Build (formerly Cursor)
+# Hireko for Grok Build
 
-This repository branch publishes the **Hireko** plugin for the Grok Build desktop app (xAI). It connects Grok Build to your company's [Hireko](https://hireko.ai) recruiting workspace, so recruiters can create AI screening interview links, search their jobs, and review candidate match scores by asking in plain English.
+**One marketplace for the whole recruiting team.** Your admin adds Hireko to the Grok Build marketplace. Each recruiter signs in to find roles, review matches and prepare screening links.
 
-The plugin itself is in [`grok-plugin/`](grok-plugin/). Its [README](grok-plugin/README.md) covers the install (team marketplace or this branch), desktop sign-in, remote sign-in for Cloud Agents, and exactly what data goes where.
+[**Quick start**](#quick-start) · [Setup diagrams](#setup-diagrams) · [Try it](#try-it) · [Help](#help) <!-- hireko-guide: grok-build -->
 
-## Install
+## Quick start
 
-An admin imports this branch as a Grok Build team marketplace (**Dashboard -> Plugins & MCPs -> Team marketplaces -> New marketplace -> Import from a repository**, with this branch's URL; the catalog is [`.cursor-plugin/marketplace.json`](.cursor-plugin/marketplace.json)) and users install **hireko** from **Customize**, as in [xAI's plugins guide](https://docs.grok.com/build/agents-window/plugins); or copy [`grok-plugin/`](grok-plugin/) to `~/.cursor/plugins/local/hireko`. The plugin runs a small local helper, so it needs Node.js 20 or newer.
+You’ll need a Hireko recruiter account, Node.js 20 or later and a browser on the same computer. For a Cloud Agent, follow [remote sign-in](grok-plugin/README.md#remote-sign-in-cloud-agents).
 
-Then ask Grok Build to sign in to Hireko (the `login` tool). Your browser opens your company's usual Hireko login page; you sign in there with your Hireko company name and your usual recruiter login.
+1. In the Grok Build sidebar, open **Customize**, find **hireko**, select **Install** and choose your project or user account.
+2. Ask Grok Build **“Sign me in to Hireko.”**
+3. Sign in with your recruiter account in the browser. Use `acme` if your company address starts with `recruiter-acme`. Enter your password only on Hireko’s page.
 
-## Support
+**Check the connection.** Ask “Which Hireko company am I signed in to?” The reply should name your company.
 
-- Hireko: [hireko.ai](https://hireko.ai) · [Privacy policy](https://hireko.ai/privacy)
-- Support: `developer_hireko@hireko.ai`
-- License: [MIT](LICENSE)
+<details>
+<summary>Team admins · Import Hireko and give recruiters access</summary>
+
+On a Teams or Enterprise plan, an admin can add Hireko once for the team.
+
+1. Open **Dashboard → Plugins & MCPs → Team marketplaces → New marketplace**.
+2. Choose **Import from a repository** and paste this production URL. Connect GitHub if prompted.
+
+```text
+https://github.com/Hireko-Harness-Public-Integration/grok_local_harness_hireko_plugin
+```
+
+3. In **Manage marketplace**, choose **Add plugins from a repository** with the same URL. Review and add **hireko**.
+4. Set **Marketplace access** for the intended recruiters and save. They can now install from **Customize**.
+
+[Marketplace catalog](.cursor-plugin/marketplace.json) · [Grok Build plugins guide](https://docs.grok.com/build/agents-window/plugins)
+
+</details>
+
+<details>
+<summary>Individual install · Use the plugin folder</summary>
+
+If your workspace allows local imports, copy [`grok-plugin/`](grok-plugin/) including hidden files to `~/.cursor/plugins/local/hireko`. Enable local plugin imports in settings and run **Developer: Reload Window**. Continue with sign-in in step 2.
+
+Already using the Cursor package? Keep one installation so the same tools don’t appear twice.
+
+</details>
+
+## Setup diagrams
+
+| 1. Add Hireko to the team marketplace | 2. Sign in on Hireko’s page |
+| --- | --- |
+| [![Add Hireko to the team marketplace](https://hireko.ai/integration-guides/grok-build.png)](https://hireko.ai/integration-guides/grok-build.png) | [![Enter your company and sign in with your recruiter account](https://hireko.ai/integration-guides/sign-in.png)](https://hireko.ai/integration-guides/sign-in.png) |
+
+*Select a diagram to enlarge it. Both use example data.*
+
+## Try it
+
+In a private chat, try the first two requests together or start a new draft.
+
+| Task | What to ask |
+| --- | --- |
+| Search jobs | Show me our open Hireko jobs that require Go. |
+| Follow up on a match | Show me candidate match scores for the first job on that list. |
+| Start a draft | Draft a 30-minute screening for a backend engineer. Show me the preview before creating anything. |
+
+**Before you approve**, check the company, recruiter email, role, location, dates, time zone and duration. Approval creates a job and a screening link.
+
+**Still pending?** Ask “Is that screening link ready?” in the same chat. If a request times out, check the original job in Hireko to avoid creating a duplicate. Share the link yourself once it’s ready.
+
+## Help
+
+- **Hireko missing from Customize?** Ask your admin to check marketplace access, or use the individual install above.
+- **Signed in on desktop but the Cloud Agent asks again?** Each has its own connection. Sign in on the **Cloud** row in **Customize**.
+- **Sign-in expired?** Ask to sign in to Hireko again. To switch companies, sign out of Hireko first.
+- **Access denied?** Check which company is active. If it’s correct, ask your Hireko administrator to check your recruiter permissions.
+
+## Reference
+
+[Tools, updates and data access](grok-plugin/README.md) · [Cloud Agent setup](grok-plugin/README.md#remote-sign-in-cloud-agents)
+
+---
+
+[Support](mailto:developer_hireko@hireko.ai) · [Privacy](https://hireko.ai/privacy) · [MIT license](LICENSE)
+
+<sub>Hireko team · Lohith [@lohithrn](https://github.com/lohithrn) · [LinkedIn](https://www.linkedin.com/in/lookforlohith/)</sub>
