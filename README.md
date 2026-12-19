@@ -2,28 +2,52 @@
 
 **Search Hireko from a Bot or Cloud Agent.** Find jobs, check candidate matches or prepare a screening link without installing anything on your computer.
 
-[**Quick start**](#quick-start) · [Setup diagrams](#setup-diagrams) · [Try it](#try-it) · [Help](#help) <!-- hireko-guide: grok-bot -->
+[**Quick start**](#quick-start) · [Connect by URL](#connect-by-url) · [Setup diagrams](#setup-diagrams) · [Try it](#try-it) · [Help](#help) <!-- hireko-guide: grok-bot -->
 
 ## Quick start
 
-Choose the client that will use your Hireko recruiter account. Both use the same **prod** server URL.
+### Install the Grok Build plugin (recommended)
+
+**Grok Build Cloud Agents.** Ask a team admin to import the hosted plugin. This is a separate installation from the desktop plugin.
+
+1. In **Dashboard → Plugins & MCPs → Team marketplaces**, choose **New marketplace → Import from a repository** and paste this GitHub URL.
+
+   ```text
+   https://github.com/Hireko-Harness-Public-Integration/grok_remote_hireko_plugin
+   ```
+
+2. Open **Manage marketplace → Add plugins from a repository**. Review and add **hireko-grok-remote**, set **Marketplace access** and save.
+3. In **Customize**, install **hireko-grok-remote**. If your workspace offers the **Cloud** row, choose **Connect** and sign in with your Hireko recruiter account.
+
+**Grok Bot.** Use **Connect apps → Hireko** only if your team lists it. The GitHub import above is for Grok Build. It does not install an app in Grok Bot.
+
+### Connect by URL
+
+Use this option for hosted tools without the plugin’s recruiting skill. Choose one method per client.
 
 ```text
 https://g9i0f9d0uk.execute-api.us-west-1.amazonaws.com/hirekomcpoauthservice/stage/prod/tenant/alltenants/mcp
 ```
 
-- **Grok Bot.** Choose **Hireko** in **Connect apps** if your team already lists it. Otherwise ask the Bot to add a remote MCP server named **Hireko** and give it the URL above.
-- **Grok Build Cloud Agents.** In the web app, open **Customize**, add **Hireko** as a remote MCP server, paste the URL and select **Connect** on the **Cloud** row.
+- **Grok Bot.** In the desktop app, open **Connect apps → Add a custom connector**. Name it **Hireko**, choose **Remote HTTPS**, paste the URL and select **Add plugin**. You can also send the Bot this request.
 
-Choose **OAuth**. Sign in with your recruiter account and review the requested access. For an address starting with `recruiter-acme`, enter `acme` as your company. Enter your password only on Hireko’s page.
+  ```text
+  Add a remote MCP server named Hireko at https://g9i0f9d0uk.execute-api.us-west-1.amazonaws.com/hirekomcpoauthservice/stage/prod/tenant/alltenants/mcp and connect with OAuth.
+  ```
 
-**Check the connection.** Ask the Bot or Cloud Agent “Show our open Hireko jobs that require Python.” A job list or a completed search with no matches confirms access.
+- **Grok Build Cloud Agents.** In the web app, open **Customize**, add a remote MCP server named **Hireko** with the URL above and choose **Connect** on the **Cloud** row.
+
+Follow the OAuth sign-in prompt on Hireko’s page with your company and recruiter account. Review the requested access before continuing.
+
+### Check the connection
+
+Ask the Bot or Cloud Agent “Show our open Hireko jobs that require Python.” A job list or a completed search with no matches confirms access.
 
 ## Setup diagrams
 
-| 1. Add the Hireko server | 2. Sign in on Hireko’s page |
+| 1. Import the Grok Build plugin | 2. Sign in on Hireko’s page |
 | --- | --- |
-| [![Add the Hireko server](https://hireko.ai/integration-guides/grok-bot.png)](https://hireko.ai/integration-guides/grok-bot.png) | [![Enter your company and sign in with your recruiter account](https://hireko.ai/integration-guides/sign-in.png)](https://hireko.ai/integration-guides/sign-in.png) |
+| [![Import the Grok Build plugin](https://hireko.ai/integration-guides/grok-bot.png)](https://hireko.ai/integration-guides/grok-bot.png) | [![Enter your company and sign in with your recruiter account](https://hireko.ai/integration-guides/sign-in.png)](https://hireko.ai/integration-guides/sign-in.png) |
 
 *Select a diagram to enlarge it. Both use example data.*
 
@@ -49,9 +73,9 @@ Choose **OAuth**. Sign in with your recruiter account and review the requested a
 ## Reference
 
 <details>
-<summary>Desktop and command-based setup</summary>
+<summary>Desktop setup</summary>
 
-Use the [Hireko local plugin](https://github.com/Hireko-Harness-Public-Integration/grok_local_harness_hireko_plugin) when Grok Build, Node.js and the sign-in browser run on the same computer. For a command-based setup on a Bot’s computer, first verify that it can open the browser there.
+Use the [Hireko local plugin](https://github.com/Hireko-Harness-Public-Integration/grok_local_harness_hireko_plugin) when Grok Build, Node.js and the sign-in browser run on the same computer.
 
 For a hosted connection, importing this repository in Grok Build uses the [Streamable HTTP configuration](mcp.json). See [connection tests](local-testing.md) and the [plugin reference](https://docs.grok.com/build/agents-window/reference/plugins).
 
