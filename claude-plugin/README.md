@@ -66,3 +66,7 @@ Version 0.1.x connected through Claude's built-in connector sign-in. From 0.2.0 
 - Hireko: [hireko.ai](https://hireko.ai)
 - Support: `developer_hireko@hireko.ai`
 - License: [MIT](LICENSE)
+
+---
+
+<sub>Hireko team · Lohith [@lohithrn](https://github.com/lohithrn) · [LinkedIn](https://www.linkedin.com/in/lookforlohith/)</sub>
