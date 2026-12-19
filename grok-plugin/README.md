@@ -52,19 +52,19 @@ The plugin also adds the `hireko-recruiting` skill and a `/HirekoOpenPlugin` com
 
 ## Remote sign-in (Cloud Agents)
 
-Grok Build Cloud Agents run on xAI's servers: they don't read your local plugins or `~/.cursor/mcp.json`, and they keep their own sign-ins, separate from the ones on your machine (Grok Build docs, *Agents Window > MCP*). They connect to Hireko as a remote MCP server instead, with Hireko's standard OAuth sign-in:
+Cloud Agents use a separate sign-in. Ask your team admin to import the hosted **hireko-grok-remote** plugin in Grok Build and grant your team access. Install it in **Customize** and connect your Cloud account there if available.
 
-1. In the Grok Build web app, open **Customize** and add a remote MCP server named **Hireko** with this URL (Streamable HTTP):
+### Connect by URL
 
-   ```
-   https://owy3mtsj75.execute-api.us-west-2.amazonaws.com/hirekomcpoauthservice/stage/beta/tenant/alltenants/mcp
-   ```
+For **Cloud Agents** without the hosted plugin, connect to Hireko’s hosted tools separately. The desktop plugin uses its own local sign-in.
 
-2. Leave the client ID and secret empty: Grok Build registers itself with Hireko's sign-in service (dynamic client registration, as a public client with PKCE).
-3. Select **Connect**. Hireko's sign-in page opens: enter your company's Hireko name, sign in with your recruiter account and confirm. You're returned to Grok Build with the Hireko tools available.
-4. To sign Cloud Agents out, open **Customize** and log out on the Hireko server's **Cloud** row. Signing out on your machine does not sign them out.
+```text
+https://owy3mtsj75.execute-api.us-west-2.amazonaws.com/hirekomcpoauthservice/stage/beta/tenant/alltenants/mcp
+```
 
-The same URL also works in the desktop app as a remote server (`"url"` in `~/.cursor/mcp.json`) if you can't run Node.js locally; the plugin above is the recommended desktop setup.
+1. In the Grok Build web app, open **Customize** and add a remote MCP server named **Hireko**. Paste the URL above and choose **Streamable HTTP**.
+2. Leave the client ID and secret empty for automatic registration. Select **Connect** on the **Cloud** row and sign in on Hireko’s page with your company and recruiter account.
+3. To disconnect, sign out on the **Cloud** row. Signing out on your computer leaves Cloud Agents connected.
 
 ## Data, storage and privacy
 
