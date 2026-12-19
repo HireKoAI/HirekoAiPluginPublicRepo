@@ -2,11 +2,8 @@
 
 ## Setup & Sign-In
 
-1. Add / connect the Hireko remote Streamable HTTP MCP server:
-   - Server URL: `https://owy3mtsj75.execute-api.us-west-2.amazonaws.com/hirekomcpoauthservice/stage/beta/tenant/alltenants/mcp`
-   - Repository: `https://github.com/Hireko-Harness-Public-Integration/grok_remote_hireko_plugin` (`main`)
-2. Click **Add connector** (or Connect / Authenticate). A popup page opens asking for the company name:
-   - **Company name:** `<COMPANY_TENANT>`
+1. Follow the [plugin installation guide](README.md) and check that **hireko-grok-remote** is installed in Grok Build. To test a separate hosted connection, use [Connect by URL](README.md#connect-by-url) in a separate profile.
+2. Choose **Connect** on the **Cloud** row. Enter your company name on Hireko’s page.
 3. After submitting the company name, it redirects to the Hireko login page. Sign in with:
    - **Email:** `<RECRUITER_EMAIL>`
    - **Password:** `<RECRUITER_PASSWORD>`
