@@ -1,0 +1,9 @@
+{
+  "name": "hireko",
+  "version": "1.0.0",
+  "mcpServers": {
+    "hireko": {
+      "httpUrl": "https://g9i0f9d0uk.execute-api.us-west-1.amazonaws.com/hirekomcpoauthservice/stage/prod/tenant/alltenants/mcp"
+    }
+  }
+}
