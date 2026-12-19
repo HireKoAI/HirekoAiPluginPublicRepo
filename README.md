@@ -2,7 +2,7 @@
 
 **Find a role, review candidate matches and draft a screening link in Antigravity.** Use the desktop plugin on your own computer. For Remote Agents, SSH or containers, go straight to [remote sign-in](#remote-sign-in).
 
-[**Quick start**](#quick-start) · [Setup diagrams](#setup-diagrams) · [Try it](#try-it) · [Help](#help) · [Remote sign-in](#remote-sign-in) <!-- hireko-guide: antigravity -->
+[**Quick start**](#quick-start) · [Setup diagrams](#setup-diagrams) · [Try it](#try-it) · [Help](#help) · [Connect by URL for remote agents](#remote-sign-in) <!-- hireko-guide: antigravity -->
 
 ## Quick start
 
@@ -51,7 +51,17 @@ In a private chat, try the first two requests together or start a new draft.
 
 ## Remote sign-in
 
-Using Remote Agents, SSH or a container? Connect the hosted server with your Hireko recruiter account. You can skip the desktop install. Antigravity registers automatically, so leave the client ID and secret empty.
+### Connect by URL
+
+For Remote Agents, SSH or containers, use the hosted connection. The desktop plugin uses its own local sign-in. Antigravity registers automatically, so leave the client ID and secret empty.
+
+```text
+https://g9i0f9d0uk.execute-api.us-west-1.amazonaws.com/hirekomcpoauthservice/stage/prod/tenant/alltenants/mcp
+```
+
+**App.** Under **Plugins → Installed → MCP Servers**, choose **Add MCP Server → Custom**. Paste the URL above and select **Continue**. Name it **hireko-remote**, leave OAuth on **Automatic** and select **Add**.
+
+**SSH or containers.** Run this command in the remote terminal or use the configuration file below.
 
 ```bash
 agy mcp add --type http hireko-remote https://g9i0f9d0uk.execute-api.us-west-1.amazonaws.com/hirekomcpoauthservice/stage/prod/tenant/alltenants/mcp
@@ -74,8 +84,8 @@ Add the `hireko-remote` entry to `~/.gemini/config/mcp_config.json` or `<workspa
 
 </details>
 
-1. In the App, go to **Customizations → Installed → MCP Servers → hireko-remote → Authenticate**. In the CLI, open `/mcp`, choose **hireko-remote → Authenticate** and open the printed URL in your own browser.
-2. Enter your Hireko company and sign in on Hireko’s page. **Remote Agents** return automatically.
+1. In the App, open **Plugins → Installed → MCP Servers** and select **Authenticate** next to **hireko-remote**. In the CLI, open `/mcp`, choose **hireko-remote → Authenticate** and open the printed URL in your own browser.
+2. Enter your Hireko company and sign in on Hireko’s page. For **Remote Agents**, follow the browser prompts to finish connecting.
 3. **App and CLI only.** Within two minutes, paste the authorization code into your own Antigravity prompt. In the App, select **Submit**. Keep the code private.
 4. Ask “Show our open Hireko jobs that require Python.” A job list or a completed search with no matches confirms the connection. To disconnect, choose **Sign Out** in `/mcp`.
 
@@ -84,7 +94,8 @@ Add the `hireko-remote` entry to `~/.gemini/config/mcp_config.json` or `<workspa
 <details>
 <summary>Marketplace, manual install, updates and removal</summary>
 
-- **Marketplace.** If Hireko is listed in **Customizations → Marketplace**, select **+** on its card or run `agy plugin install hireko@antigravity-plugins-partners`.
+- **Direct GitHub install.** Run `agy plugin install https://github.com/Hireko-Harness-Public-Integration/antigravity_local_harness_hireko_plugin` to install the production plugin directly.
+- **Marketplace.** When Hireko appears in **Plugins → Marketplace**, select **+** on its card.
 - **Manual install.** After validation, you can copy the folder to `~/.gemini/config/plugins/` for all workspaces or to `<workspace>/.agents/plugins/` for one.
 - **Update a Git install.** Run `git -C hireko-antigravity pull --ff-only`. If that succeeds, repeat validation and installation. If the branches have diverged, keep your checkout and start in a fresh directory.
 - **Uninstall.** Sign out of Hireko and run `agy plugin uninstall hireko` for a CLI install.
