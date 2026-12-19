@@ -1,58 +1,86 @@
-# Hireko for Grok Build (formerly Cursor)
+# Hireko for Grok Build · Cursor desktop package
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![MCP](https://img.shields.io/badge/MCP-local%20stdio-blue.svg)](https://modelcontextprotocol.io)
+**Search open roles and check candidate matches in Grok Build (formerly Cursor).** This package installs in your local plugins folder. If your team offers Hireko in **Customize**, install it there and go straight to step 2.
 
-This desktop plugin connects Grok Build to your company's [Hireko](https://hireko.ai) recruiting workspace. Recruiters can create AI screening interview links, look up their jobs, and review candidate match scores by asking Grok Build in plain English.
+[**Quick start**](#quick-start) · [Setup diagrams](#setup-diagrams) · [Try it](#try-it) · [Help](#help) <!-- hireko-guide: cursor -->
 
-## What you can do
+## Quick start
 
-| Tool | What it does | Example prompt |
-|---|---|---|
-| `login` | Signs you in to your Hireko company in the browser | *"Sign in to Hireko for acme."* |
-| `status` | Shows whether you are signed in, and to which company | *"Am I signed in to Hireko?"* |
-| `logout` | Signs you out | *"Sign out of Hireko."* |
-| `open_console` | Opens the local Hireko settings page | *"Open the Hireko settings page."* |
-| `create_interview_link` | Creates a job and its AI screening interview link (title, description, company, location, dates, interview length) | *"Create a 30-minute screening interview link for a Senior Backend Engineer at Acme, remote, open for the next two weeks."* |
-| `get_interview_link` | Fetches the interview link of a job created earlier | *"Is the interview link for that job ready yet?"* |
-| `search_jobs` | Lists your company's jobs that match given skills | *"Show our open jobs that need Python and AWS."* |
-| `get_search_score` | Returns candidate scores, percentiles and assessment status for a job | *"Give me the candidate scores for job job_123."* |
-| `health` | Checks that the Hireko service is reachable | *"Is Hireko reachable?"* |
+You’ll need a Hireko recruiter account, Node.js 20 or later and a browser on the same computer. Check that your workspace permits local plugins.
 
-## Sign in
+For a first install on macOS or Linux, run this Git command in a terminal. It installs the production plugin.
 
-You need a Hireko recruiter account and Node.js 20 or newer.
+```bash
+git clone --depth 1 https://github.com/Hireko-Harness-Public-Integration/cursor_local_harness_hireko_plugin.git ~/.cursor/plugins/local/hireko-open-plugin
+```
 
-1. Ask the assistant to sign in to Hireko, or call `login` with your company name: the `<company>` in your Hireko address `recruiter-<company>.<your Hireko domain>`.
-2. Your browser opens your company's usual Hireko login page. Sign in there; you never type your password into the chat.
-3. The browser shows that sign-in finished, and the Hireko tools become available. If they don't show up, run **Developer: Reload Window**.
-4. Sign-in renews itself. To sign out, ask to sign out of Hireko (`logout`). To switch company, sign out and sign in with the other company name.
+1. Allow third-party plugins in settings. Open the command palette and run **Developer: Reload Window**.
+2. Ask Grok Build **“Sign me in to Hireko.”**
+3. Sign in with your recruiter account in the browser. Use `acme` if your company address starts with `recruiter-acme`. Enter your password only on Hireko’s page.
 
-The plugin also adds the `hireko-recruiting` skill and a `/HirekoOpenPlugin` command that checks your sign-in and shows how to get started.
+**Check the connection.** Ask “Which Hireko company am I signed in to?” The reply should name your company.
 
-## Data, storage and privacy
+## Setup diagrams
 
-The plugin runs a small local helper on your machine. Its source is plain, readable JavaScript in `runtime/`, it uses only Node.js built-in modules, and it installs no dependencies. Here is everything it does:
+| 1. Install the Cursor package | 2. Sign in on Hireko’s page |
+| --- | --- |
+| [![Install the Cursor package](https://hireko.ai/integration-guides/cursor.png)](https://hireko.ai/integration-guides/cursor.png) | [![Enter your company and sign in with your recruiter account](https://hireko.ai/integration-guides/sign-in.png)](https://hireko.ai/integration-guides/sign-in.png) |
 
-- **Requirement:** Node.js 20 or newer on your `PATH`. The helper starts when Grok Build starts and talks to it over standard input and output.
-- **Sign-in:** `login` reads your company's public sign-in settings (`/assets/Json/tenant_configuration.json` on `recruiter-<company>.<your Hireko domain>`), then opens your browser on your company's usual Hireko login page. While you sign in, the helper listens on `127.0.0.1` only (the first free port from 8700 to 8799, for at most 5 minutes). The Hireko login page hands your tokens to that local listener. The listener checks a one-time random state value and answers browser requests only from your company's Hireko page.
-- **Browser history:** the Hireko login page can hand the tokens over in the local callback address instead of a form submission. In that case the tokens appear in that one local address and may be kept in your browser history. The helper's confirmation page removes them from the address bar straight away, and Hireko is moving the hand-over to form submissions only.
-- **Token storage:** on macOS the access and refresh tokens are kept in your login Keychain (service `HirekoOpenPlugin.local-proxy`). On other systems they are kept in a file only your user can read (mode 0600, in a 0700 folder) under `~/.HirekoOpenPlugin/credentials/`, or under `HIREKO_HOME` / `PLUGIN_DATA` when set. The list of Hireko tools is cached next to it, in `local-proxy/`, without any token.
-- **Renewal:** before the access token expires, the helper renews it directly with Hireko's identity provider, Amazon Cognito (`cognito-idp.<region>.amazonaws.com`), using the refresh token.
-- **Tool calls:** the arguments of each Hireko tool call (for example job details, skills, job IDs and your recruiter email) go to Hireko's API (`execute-api.<region>.amazonaws.com`) with your access token and your company name. Results can include candidate names, emails, phone numbers and scores from your own Hireko workspace. Each call is limited to the company you signed in with.
-- **Settings page:** `open_console` starts a local page on `127.0.0.1` (ports 8800 to 8809). Its address contains a random key, and it only accepts requests from itself.
-- **Logs:** the helper writes short diagnostic lines to the MCP log of Grok Build. They never contain tokens or passwords.
-- **No other destinations:** the plugin talks only to Hireko, your company's Hireko site and Amazon Cognito. Your password is typed only into your company's Hireko login page; the plugin never sees it.
+*Select a diagram to enlarge it. Both use example data.*
 
-Hireko's handling of this data is described in the [Hireko privacy policy](https://hireko.ai/privacy).
+## Try it
 
-## Install
+In a private chat, try the first two requests together or start a new draft.
 
-- **From the marketplace:** search for **Hireko** in Grok Build’s plugin marketplace and install it.
-- **From this branch:** copy this branch's files to `~/.cursor/plugins/local/hireko-open-plugin`, allow third-party plugins in Grok Build settings, then run **Developer: Reload Window**.
+| Task | What to ask |
+| --- | --- |
+| Search jobs | Show me our open Hireko jobs that require React. |
+| Follow up on a match | Show me candidate match scores for the first job on that list. |
+| Start a draft | Draft a 30-minute screening for a frontend engineer. Show me the preview before creating anything. |
 
-## Support
+**Before you approve**, check the company, recruiter email, role, location, dates, time zone and duration. Approval creates a job and a screening link.
 
-- Hireko: [hireko.ai](https://hireko.ai)
-- Support: `developer_hireko@hireko.ai`
-- License: [MIT](LICENSE)
+**Still pending?** Ask “Is that screening link ready?” in the same chat. If a request times out, check the original job in Hireko to avoid creating a duplicate. Share the link yourself once it’s ready.
+
+## Help
+
+- **Folder already exists?** Keep your existing files. Check whether Hireko is already installed before copying anything.
+- **No Git?** Copy the repository contents, including hidden folders, directly into `~/.cursor/plugins/local/hireko-open-plugin`. Then follow step 1.
+- **Tools missing?** Run `/HirekoOpenPlugin` to check sign-in. Confirm that your workspace allows local imports and reload the window.
+- **Sign-in expired?** Ask to sign in to Hireko again. To switch companies, sign out of Hireko first.
+- **Access denied?** Check which company is active. If it’s correct, ask your Hireko administrator to check your recruiter permissions.
+
+## Reference
+
+The package includes the `hireko-recruiting` skill and the `/HirekoOpenPlugin` command.
+
+<details>
+<summary>Desktop tools and permissions</summary>
+
+| Task | Tools |
+| --- | --- |
+| Sign in, check the company or sign out | `login`, `status`, `logout` |
+| Open settings or check connectivity | `open_console`, `health` |
+| Find jobs and read candidate match scores | `search_jobs`, `get_search_score` |
+| Check an existing screening link | `get_interview_link` |
+| Create a job and screening link after approval | `create_interview_link` |
+
+</details>
+
+<details>
+<summary>How sign-in works and where your data goes</summary>
+
+The desktop plugin starts a Node.js helper over standard input and output. Its [source](runtime/) uses only built-in modules.
+
+- **Sign-in.** The helper reads your company’s sign-in settings and opens Hireko in your browser. For up to five minutes it listens only on `127.0.0.1`, using a free port from 8700 to 8799. It checks the company site’s origin and a one-time value. Hireko sends tokens in the body of a browser request (POST). This keeps them out of the callback URL and its browser history entry.
+- **Storage.** On macOS, tokens go in the login Keychain under `HirekoOpenPlugin.local-proxy`. Other systems use a private file (mode `0600`, directory `0700`) in `~/.HirekoOpenPlugin/credentials/`. A configured `HIREKO_HOME` takes precedence over `PLUGIN_DATA` and the default location.
+- **Requests.** The helper renews your session with Amazon Cognito. It sends your company, access token and tool arguments to Hireko’s API through AWS API Gateway. Results can include names, contact details and assessment scores. Keep them in a private chat.
+- **Local settings.** The optional settings page listens on `127.0.0.1` on ports 8800–8809 and requires a random key. The tool cache stores names and schemas. Diagnostic logs never contain tokens or passwords.
+
+</details>
+
+---
+
+[Support](mailto:developer_hireko@hireko.ai) · [Privacy](https://hireko.ai/privacy) · [MIT license](LICENSE)
+
+<sub>Hireko team · Lohith [@lohithrn](https://github.com/lohithrn) · [LinkedIn](https://www.linkedin.com/in/lookforlohith/)</sub>
