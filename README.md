@@ -6,9 +6,9 @@
 
 ## Quick start
 
-> **Check availability first.** You can connect only if Meta lists **Hireko** in Muse. The listing always connects to production. If you’re testing beta, stop here. Muse has no manual server setup.
+> **Check availability first.** You can connect only if Meta lists **Hireko** in Muse. The listing always connects to production. If you’re testing beta, stop here. This repository cannot be installed in Muse.
 
-1. Ask Muse **“Connect my Hireko”** or find **Hireko** in **Settings → Connectors**.
+1. Once listed, find **Hireko** in **Settings → Connectors**.
 2. Tap **Connect**, review the information and tap **Continue**.
 3. Sign in with your recruiter account and review the requested access. For an address starting with `recruiter-acme`, enter `acme` as your company. Enter your password only on Hireko’s page.
 
@@ -61,16 +61,7 @@ Go to **Settings → Connectors → Hireko** and disconnect. Muse stops exchangi
 
 </details>
 
-<details>
-<summary>For the listing team · beta endpoint</summary>
-
-This is the endpoint in the [submission details](submission.md) for **beta**. Recruiters connect through the Muse listing.
-
-```text
-https://owy3mtsj75.execute-api.us-west-2.amazonaws.com/hirekomcpoauthservice/stage/beta/tenant/alltenants/mcp
-```
-
-</details>
+**For the listing team.** The [submission details](submission.md) include the beta endpoint. Recruiters connect through the Muse listing.
 
 ---
 
