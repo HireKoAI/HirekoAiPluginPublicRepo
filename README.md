@@ -1,28 +1,40 @@
-# Hireko for Gemini Apps (beta)
+# Hireko for Gemini CLI and web (beta)
 
-**Connect on the web, then take your job search to your phone.** Find open roles, review matches and draft screening links in Gemini. Mobile access depends on your Google account.
+**Find open roles from your terminal.** Ask Gemini CLI to review matches or draft a screening link with the Hireko recruiting skill. For Gemini web, see [Connect by URL](#connect-by-url).
 
-[**Quick start**](#quick-start) · [Setup diagrams](#setup-diagrams) · [Try it](#try-it) · [Help](#help) <!-- hireko-guide: gemini -->
+[**Quick start**](#quick-start) · [Connect by URL](#connect-by-url) · [Setup diagrams](#setup-diagrams) · [Try it](#try-it) · [Help](#help) <!-- hireko-guide: gemini -->
 
 ## Quick start
 
-Use the Gemini web app with an account that can add custom apps. Copy the full **beta** server URL.
+### Install the CLI extension (recommended)
+
+> **Beta only.** Ask your workspace owner for the beta plugin package. Public GitHub installs use production.
+
+### Connect by URL
+
+This method connects directly to the hosted tools without installing the extension’s recruiting skill. Choose one method per client.
 
 ```text
 https://owy3mtsj75.execute-api.us-west-2.amazonaws.com/hirekomcpoauthservice/stage/beta/tenant/alltenants/mcp
 ```
 
-1. Open **Settings → Connected Apps**. Some accounts show **Connected Apps** under **Personal Intelligence**.
-2. Under **Custom apps**, select **Add a custom app**, paste the URL and continue.
-3. Sign in with your recruiter account and review the requested access. For an address starting with `recruiter-acme`, enter `acme` as your company. Enter your password only on Hireko’s page.
+**Gemini web.** Your account must allow custom apps and your administrator must have configured Google’s sign-in callback for Hireko. In **Settings → Connected Apps → Custom apps**, choose **Add a custom app**, paste the **beta** URL above and sign in on Hireko’s page.
 
-**Check the connection.** Select Hireko in a new chat and ask “Show our open Hireko jobs that require Python.” A list of jobs or a completed search with no matches confirms the connection.
+**Gemini CLI.** To save the hosted connection across projects, run the command below. In Gemini CLI, use `/mcp auth hireko` to sign in.
+
+```bash
+gemini mcp add --scope user --transport http hireko https://owy3mtsj75.execute-api.us-west-2.amazonaws.com/hirekomcpoauthservice/stage/beta/tenant/alltenants/mcp
+```
+
+### Check the connection
+
+In Gemini, ask “Show our open Hireko jobs that require Python.” A list of jobs or a completed search with no matches confirms the connection.
 
 ## Setup diagrams
 
-| 1. Add a custom app in Gemini | 2. Sign in on Hireko’s page |
+| 1. Install the Gemini CLI extension | 2. Sign in on Hireko’s page |
 | --- | --- |
-| [![Add a custom app in Gemini](https://hireko.ai/integration-guides/gemini.png)](https://hireko.ai/integration-guides/gemini.png) | [![Enter your company and sign in with your recruiter account](https://hireko.ai/integration-guides/sign-in.png)](https://hireko.ai/integration-guides/sign-in.png) |
+| [![Install the Gemini CLI extension](https://hireko.ai/integration-guides/gemini.png)](https://hireko.ai/integration-guides/gemini.png) | [![Enter your company and sign in with your recruiter account](https://hireko.ai/integration-guides/sign-in.png)](https://hireko.ai/integration-guides/sign-in.png) |
 
 *Select a diagram to enlarge it. Both use example data.*
 
@@ -40,7 +52,7 @@ https://owy3mtsj75.execute-api.us-west-2.amazonaws.com/hirekomcpoauthservice/sta
 
 ## Help
 
-- **No custom apps option?** Check [Google’s availability and setup instructions](https://support.google.com/gemini/answer/17209137) for your account.
+- **Extension missing?** Check `gemini extensions list` and your organization’s extension policy.
 - **Redirect or registration error?** Send your connector administrator the stage (beta) and the error message. Leave out sign-in codes and tokens.
 - **Session expired or wrong company?** Disconnect Hireko in the app, then reconnect with the right company and recruiter account.
 - **Access denied?** Check your company first. If it’s correct, ask your Hireko administrator to check your recruiter permissions.
