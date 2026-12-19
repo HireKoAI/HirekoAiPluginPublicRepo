@@ -2,20 +2,24 @@
 
 **“Which of our open jobs need Python?”** Ask ChatGPT to search Hireko, then choose a role to review candidate matches or draft a screening link for a new job.
 
-[**Quick start**](#quick-start) · [Setup diagrams](#setup-diagrams) · [Try it](#try-it) · [Help](#help) <!-- hireko-guide: chatgpt -->
+[**Quick start**](#quick-start) · [Connect by URL](#connect-by-url) · [Setup diagrams](#setup-diagrams) · [Try it](#try-it) · [Help](#help) <!-- hireko-guide: chatgpt -->
 
 ## Quick start
 
-You’ll need a Hireko recruiter account and a ChatGPT workspace that allows custom apps or plugins. Copy the full **beta** server URL.
+### Install the plugin (recommended)
+
+> **Beta only.** Ask your workspace owner for the beta plugin package. Public GitHub installs use production.
+
+### Connect by URL
+
+If your workspace allows custom apps, you can connect to Hireko’s hosted tools without installing the bundled recruiting skill. Choose one setup method.
 
 ```text
 https://owy3mtsj75.execute-api.us-west-2.amazonaws.com/hirekomcpoauthservice/stage/beta/tenant/alltenants/mcp
 ```
 
-1. In ChatGPT, open **Plugins → + → Add custom MCP server**. If your workspace shows **Apps**, use the instructions below.
-2. Name it **Hireko**, paste the URL and choose **OAuth**. Leave the client ID and secret empty for automatic registration.
-3. Sign in with your recruiter account and review the requested access. For an address starting with `recruiter-acme`, enter `acme` as your company. Enter your password only on Hireko’s page.
-4. Choose **Create as a plugin** and install it. In a new chat, type `@` and select **Hireko**.
+1. In **Plugins → + → Add custom MCP server**, enter **Hireko** and a short description. Paste the **beta** URL above and select **OAuth**. Leave the client ID and secret empty for automatic registration.
+2. Review the requested access, select **Create as a plugin** and install it. Sign in on Hireko’s page with your company and recruiter account. In a new chat, type `@` and select **Hireko**.
 
 <details>
 <summary>My workspace shows Apps instead of Plugins</summary>
@@ -24,13 +28,15 @@ Open **Settings → Apps → Advanced settings** and enable **Developer mode** i
 
 </details>
 
-**Check the connection.** Ask “Show our open Hireko jobs that require Python.” A list of jobs or a completed search with no matches confirms the connection.
+### Check the connection
+
+Ask “Show our open Hireko jobs that require Python.” A list of jobs or a completed search with no matches confirms the connection.
 
 ## Setup diagrams
 
-| 1. Set up Hireko in Apps | 2. Sign in on Hireko’s page |
+| 1. Import the Hireko plugin catalog | 2. Sign in on Hireko’s page |
 | --- | --- |
-| [![Set up Hireko in Apps](https://hireko.ai/integration-guides/chatgpt.png)](https://hireko.ai/integration-guides/chatgpt.png) | [![Enter your company and sign in with your recruiter account](https://hireko.ai/integration-guides/sign-in.png)](https://hireko.ai/integration-guides/sign-in.png) |
+| [![Import the Hireko plugin catalog](https://hireko.ai/integration-guides/chatgpt.png)](https://hireko.ai/integration-guides/chatgpt.png) | [![Enter your company and sign in with your recruiter account](https://hireko.ai/integration-guides/sign-in.png)](https://hireko.ai/integration-guides/sign-in.png) |
 
 *Select a diagram to enlarge it. Both use example data.*
 
@@ -48,7 +54,7 @@ Open **Settings → Apps → Advanced settings** and enable **Developer mode** i
 
 ## Help
 
-- **Can’t add a server?** Check whether your plan and workspace administrator allow custom apps. You can set up this connection without a public listing.
+- **Missing Plugins or Upload?** Ask your admin to enable Hireko. If the plugin is marked desktop only, open it in ChatGPT desktop.
 - **Session expired or wrong company?** Disconnect Hireko in the app, then reconnect with the right company and recruiter account.
 - **Access denied?** Check your company first. If it’s correct, ask your Hireko administrator to check your recruiter permissions.
 

@@ -1,0 +1,10 @@
+{
+  "name": "hireko-chatgpt",
+  "interface": { "displayName": "Hireko" },
+  "plugins": [
+    {
+      "name": "hireko-chatgpt",
+      "source": { "source": "local", "path": "./" }
+    }
+  ]
+}
