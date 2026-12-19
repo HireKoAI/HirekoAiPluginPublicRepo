@@ -8,13 +8,14 @@
 
 You’ll need a Hireko recruiter account, Node.js 20 or later and a browser on the same computer.
 
-In a terminal, add the Hireko production marketplace to Codex.
+In a terminal, add Hireko’s production GitHub catalog and install the plugin.
 
 ```bash
-codex plugin marketplace add Hireko-Harness-Public-Integration/codex_local_harness_hireko_plugin
+codex plugin marketplace add https://github.com/Hireko-Harness-Public-Integration/codex_local_harness_hireko_plugin.git &&
+codex plugin add hireko-open-plugin@hireko-open-plugin
 ```
 
-1. In the Codex CLI, open `/plugins`, select **Hireko** (`hireko-open-plugin`) and install it. Start a new session.
+1. Start a new Codex session. Open `/plugins` to confirm **Hireko** is enabled.
 2. Ask Codex **“Sign me in to Hireko.”**
 3. Sign in with your recruiter account in the browser. Use `acme` if your company address starts with `recruiter-acme`. Enter your password only on Hireko’s page.
 
