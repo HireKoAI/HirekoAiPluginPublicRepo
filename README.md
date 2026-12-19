@@ -6,7 +6,7 @@
 
 ## Quick start
 
-You’ll need a Hireko recruiter account, Node.js 20 or later and a browser on the same computer. For Claude on the web or in Claude Desktop, use the Hireko custom connector.
+You’ll need a Hireko recruiter account, Node.js 20 or later and a browser on the same computer. For Claude on the web or in Claude Desktop, use the Hireko screening plugin for Claude chat and Cowork.
 
 For local sign-in, add the desktop branch in Claude Code. For beta, use `#beta/claude_desktop`.
 
