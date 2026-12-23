@@ -151,7 +151,7 @@ function routeRequest(listener, request, response) {
   const responder = ROUTES[`${request.method} ${requestUrl.pathname}`] ?? respondNotFound;
   Promise.resolve()
     .then(() => responder(listener, request, response))
-    .catch((error) => rejectCallback(listener, response, 'unreadable-request', error.message));
+    .catch(() => rejectCallback(listener, response, 'unreadable-request', 'Could not read the sign-in response. Please retry.'));
 }
 
 function applyCorsHeaders(listener, request, response) {
