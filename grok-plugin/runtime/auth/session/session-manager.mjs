@@ -2,7 +2,7 @@
 // Interactive sign-in only ever starts for a call the user made.
 
 import { HirekoUserError, SignInPendingError, SignInRequiredError } from '../../errors/hireko-errors.mjs';
-import { fingerprintSecret } from '../../logging/logger.mjs';
+import { authFailureDetails, fingerprintSecret } from '../../logging/logger.mjs';
 import { RefreshRejectedError, accountBinding, declineRejectedRefresh, renewedSessionWithBinding, refreshWithCognito, revokeWithCognito } from './cognito-refresh.mjs';
 
 const PROACTIVE_REFRESH_MARGIN_MILLISECONDS = 60000;
@@ -101,7 +101,7 @@ function renewIfExpiringSoon(manager, session) {
 
 function renewOrKeep(manager, session) {
   return manager.refreshSession().catch((error) => {
-    manager.logger.warn('session_refresh_failed', { message: error.message });
+    manager.logger.warn('session_refresh_failed', authFailureDetails(error));
     if (manager.currentSession !== session) return manager.currentSession;
     if (error instanceof RefreshRejectedError) return undefined;
     if (manager.clock.nowEpochMilliseconds() < session.expiresAtEpochMilliseconds) return session;
@@ -179,7 +179,7 @@ async function adoptSignedIn(manager, session) {
 function notifySafely(manager, listener, session) {
   Promise.resolve()
     .then(() => listener(session))
-    .catch((error) => manager.logger.warn('signed_in_listener_failed', { message: error.message }));
+    .catch((error) => manager.logger.warn('signed_in_listener_failed', authFailureDetails(error)));
 }
 
 function waitWithin(promise, waitMilliseconds, pendingErrorFactory) {

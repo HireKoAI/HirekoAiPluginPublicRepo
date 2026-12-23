@@ -64,6 +64,12 @@ In a private chat, try the first two requests together or start a new draft.
 
 **Still pending?** Ask “Is that screening link ready?” in the same chat. If a request times out, check the original job in Hireko to avoid creating a duplicate. Share the link yourself once it’s ready.
 
+### Optional private automation
+
+A Grok Build automation can start **a paid run for each completion**. Ask your administrator whether a private receiver has been set up for your account and company. Installing this desktop plugin or signing in leaves this off. Setup requires a separate approved client; the desktop plugin does not register watches. Keep webhook URLs and keys out of chat.
+
+If your approved client offers this option, select a job, check the recipient and confirm the cost before starting the watch. The watch expires at the time the client receives from Hireko, up to 30 minutes after registration and possibly sooner. Confirm again to renew before expiry, or cancel in the same approved client to stop future runs. A run already started may still finish. The automation receives a dashboard link. Check your signed-in Hireko dashboard for results even if no run appears.
+
 ## Help
 
 - **Hireko missing from Customize?** Ask your admin to check marketplace access, or use the individual install above.
