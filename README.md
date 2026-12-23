@@ -52,6 +52,12 @@ Ask “Show our open Hireko jobs that require Python.” A list of jobs or a com
 
 **Still pending?** Ask “Is that screening link ready?” in the same chat. If a request times out, check the original job in Hireko to avoid creating a duplicate. Share the link yourself once it’s ready.
 
+### Private completion alerts
+
+Use this only when your ChatGPT client supports MCP Events and Hireko lists **interview.completed** for your connection. When available, choose a job in your company and ask in a private chat, “Notify me when an interview finishes for this job.” Confirm the exact job ID and wait for ChatGPT to confirm the subscription. Connecting your account alone leaves alerts off.
+
+Each alert links to results in your signed-in Hireko dashboard. The subscription expires at the time ChatGPT receives from Hireko, up to 30 minutes after registration and possibly sooner. ChatGPT must renew before expiry for alerts to continue. To stop, ask ChatGPT to cancel the subscription for that job and check the confirmation. If the event is missing or an alert is late, check the dashboard directly. Missed events are not replayed.
+
 ## Help
 
 - **Missing Plugins or Upload?** Ask your admin to enable Hireko. If the plugin is marked desktop only, open it in ChatGPT desktop.
