@@ -1,11 +1,12 @@
 // JSON-line logger on stderr. stdout carries MCP messages only.
-// Secrets are never written: a field named like a credential is replaced by its fingerprint.
+// Fingerprint session tokens for correlation. Omit passwords and other credential values.
 import { createHash } from 'node:crypto';
 
 const FINGERPRINT_HEX_LENGTH = 12;
-const CREDENTIAL_FIELD_NAMES = new Set([
-  'accessToken', 'idToken', 'refreshToken', 'Authorization', 'authorization',
-  'access_token', 'id_token', 'refresh_token',
+const TOKEN_FIELDS = new Set(['accesstoken', 'idtoken', 'refreshtoken']);
+const PRIVATE_FIELDS = new Set([
+  'password', 'passcode', 'secret', 'clientsecret', 'secrethash', 'apikey', 'xapikey',
+  'authorization', 'proxyauthorization', 'cookie', 'setcookie', 'username', 'token', 'codeverifier',
 ]);
 
 export function fingerprintSecret(secret) {
@@ -13,7 +14,15 @@ export function fingerprintSecret(secret) {
 }
 
 function redactCredentialFields(fieldName, fieldValue) {
-  return CREDENTIAL_FIELD_NAMES.has(fieldName) ? `fingerprint:${fingerprintSecret(fieldValue)}` : fieldValue;
+  const key = fieldName.replace(/[-_]/g, '').toLowerCase();
+  if (TOKEN_FIELDS.has(key)) return `fingerprint:${fingerprintSecret(fieldValue)}`;
+  return PRIVATE_FIELDS.has(key) ? '[redacted]' : fieldValue;
+}
+
+export function authFailureDetails(error) {
+  if (!(error instanceof Error)) return { errorName: 'UnknownError' };
+  const frames = error.stack?.split('\n').slice(error.message.split('\n').length);
+  return { errorName: error.name, stack: frames?.filter((line) => line.startsWith('    at ')) };
 }
 
 export function createLogger({ standardError, clock }) {
