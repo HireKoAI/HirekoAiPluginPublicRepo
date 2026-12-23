@@ -20,5 +20,6 @@ export function createBrowserOpener({ platform, execFileFunction, logger }) {
 
 function reportLaunchFailure(logger, command, error) {
   if (error == null) return;
-  logger.warn('browser_open_failed', { command, message: error.message });
+  const code = error.code ?? (error.message?.endsWith(' ENOENT') ? 'ENOENT' : 'unknown');
+  logger.warn('browser_open_failed', { command, code });
 }
