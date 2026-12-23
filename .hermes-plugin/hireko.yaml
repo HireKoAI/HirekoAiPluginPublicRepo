@@ -2,7 +2,7 @@ name: hireko
 title: Hireko
 repo: https://github.com/HireKoAI/HirekoAiPluginPublicRepo
 subdir: .hermes-plugin
-sha: c17e63984743fb0ecf1d9653881709187b67917f
+sha: 5878dce66544cd804355501a753e2db86054607c
 version: "0.3.2"
 image: https://raw.githubusercontent.com/HireKoAI/HirekoAiPluginPublicRepo/hermes/.hermes-plugin/assets/hireko-image.png
 description: >-
