@@ -5,6 +5,7 @@
 // The legacy file is deleted only after the session was saved.
 
 import { join } from 'node:path';
+import { authFailureDetails } from '../logging/logger.mjs';
 
 const LEGACY_FILE_NAME_PATTERN = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.json$/;
 const COGNITO_ISSUER_HOST_PATTERN = /^cognito-idp\.(?<region>[a-z]{2}(?:-[a-z]+)+-\d)\.amazonaws\.com$/;
@@ -92,7 +93,7 @@ async function moveIntoStore({ fileSystem, stage, tokenStore, logger }, candidat
 }
 
 function reportImportFailure(logger, error) {
-  logger.warn('legacy_session_import_failed', { message: error.message });
+  logger.warn('legacy_session_import_failed', authFailureDetails(error));
   return false;
 }
 
